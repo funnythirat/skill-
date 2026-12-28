@@ -23,7 +23,23 @@ const server = http.createServer((req, res) => {
   let reqUrl = req.url.split('?')[0];
   if (reqUrl === '/' || reqUrl === '') reqUrl = '/index.html';
 
-  const filePath = path.join(__dirname, decodeURIComponent(reqUrl));
+  let decodedUrl;
+  try {
+    decodedUrl = decodeURIComponent(reqUrl);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('400 Bad Request');
+    return;
+  }
+
+  // Block path traversal (e.g. /../../secret.txt) by keeping every path inside the project folder
+  const rootDir = path.resolve(__dirname);
+  const filePath = path.resolve(rootDir, '.' + path.sep + decodedUrl);
+  if (filePath !== rootDir && !filePath.startsWith(rootDir + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('403 Forbidden');
+    return;
+  }
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {

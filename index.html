@@ -5579,7 +5579,9 @@
         if (window.app && window.app.getRankForXp) {
           this.currentUser.rank = window.app.getRankForXp(xp);
         }
-        const { id, ...profile } = this.currentUser;
+        // Never store email in the public users collection (it is readable by every signed-in user)
+        const { id, email, ...profile } = this.currentUser;
+        profile.email = firebase.firestore.FieldValue.delete();
         try {
           await firebase.firestore().collection('users').doc(id).set(profile, { merge: true });
         } catch(e) {
@@ -5642,7 +5644,7 @@
 
           const uid = fbUser.uid;
           const email = fbUser.email || '';
-          const displayName = fbUser.displayName || (email ? email.split('@')[0] : (providerTitle + ' Explorer'));
+          const displayName = (fbUser.displayName || (email ? email.split('@')[0] : (providerTitle + ' Explorer'))).replace(/[<>]/g, '').slice(0, 40);
           const photoURL = fbUser.photoURL || '';
 
           // Fetch existing user data from Firestore or initialize new user
@@ -5690,7 +5692,10 @@
           }
 
           try {
-            await userRef.set(profileData, { merge: true });
+            // Keep email out of the public users collection (it is still shown locally from Firebase Auth)
+            const { email: _privateEmail, ...publicProfile } = profileData;
+            publicProfile.email = firebase.firestore.FieldValue.delete();
+            await userRef.set(publicProfile, { merge: true });
           } catch(e) {
             console.warn('Firestore write error during social auth:', e);
           }
@@ -5779,6 +5784,10 @@
           app.showToast('กรุณากรอกชื่อตัวละครของคุณ');
           return;
         }
+        if (requestedName.length > 40 || /[<>]/.test(requestedName)) {
+          app.showToast('ชื่อตัวละครต้องยาวไม่เกิน 40 ตัวอักษร และห้ามมีเครื่องหมาย < หรือ >');
+          return;
+        }
         if (!password || password.length < 6) {
           app.showToast('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
           return;
@@ -5791,7 +5800,7 @@
           const credential = await firebase.auth().createUserWithEmailAndPassword(this.emailForUsername(requestedName), password);
           const profile = {
             username: requestedName,
-            role: requestedName.toLowerCase() === 'admin' ? 'admin' : 'user',
+            role: 'user', // admin role can only be granted from the Firebase Console (blocked by firestore.rules)
             xp: 0,
             level: 1,
             rank: 'Bronze Novice',
@@ -8637,7 +8646,7 @@ class AppController {
 
       avatarMarkup(avatar, className = '') {
         if (typeof avatar === 'string' && (avatar.startsWith('data:image/') || avatar.startsWith('http://') || avatar.startsWith('https://'))) {
-          return `<img class="avatar-image ${className}" src="${avatar}" alt="Avatar">`;
+          return `<img class="avatar-image ${className}" src="${this.escapeHtml(avatar)}" alt="Avatar">`;
         }
         if (typeof avatar === 'string' && AVATAR_MAP[avatar]) {
           return `<span class="avatar-svg-wrap ${className}">${AVATAR_MAP[avatar]}</span>`;
@@ -8645,16 +8654,15 @@ class AppController {
         if (typeof avatar === 'string' && OLD_EMOJI_MAP[avatar]) {
           return `<span class="avatar-svg-wrap ${className}">${AVATAR_MAP[OLD_EMOJI_MAP[avatar]]}</span>`;
         }
-        if (typeof avatar === 'string' && avatar.startsWith('<svg')) {
-          return `<span class="avatar-svg-wrap ${className}">${avatar}</span>`;
-        }
+        // Raw <svg> strings from user data are NOT rendered: they could carry scripts (XSS)
         return `<span class="avatar-svg-wrap ${className}">${AVATAR_MAP['av-1']}</span>`;
       }
 
       profileAvatarMarkup(user, className = '') {
         const u = user || auth.currentUser;
         const avatar = this.avatarMarkup(u ? (u.avatarUrl || u.avatar) : 'av-1');
-        const frame = (u && (u.frame || u.equippedFrame)) ? (u.frame || u.equippedFrame) : (this.getEquippedFrame ? this.getEquippedFrame() : 'default');
+        const rawFrame = (u && (u.frame || u.equippedFrame)) ? (u.frame || u.equippedFrame) : (this.getEquippedFrame ? this.getEquippedFrame() : 'default');
+        const frame = String(rawFrame || 'default').replace(/[^a-zA-Z0-9_-]/g, '');
         return `<span class="profile-avatar-frame ${frame || 'default'} ${className}">${avatar}</span>`;
       }
 
@@ -8779,11 +8787,11 @@ class AppController {
       }
 
       highlightMatch(text, query) {
-        if (!query || !text) return text;
-        const q = query.trim();
-        if (!q) return text;
+        if (!query || !text) return this.escapeHtml(text);
+        const q = this.escapeHtml(query.trim());
+        if (!q) return this.escapeHtml(text);
         const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        return text.replace(new RegExp('(' + escaped + ')', 'gi'), '<span class="highlight-match">$1</span>');
+        return this.escapeHtml(text).replace(new RegExp('(' + escaped + ')', 'gi'), '<span class="highlight-match">$1</span>');
       }
 
       renderKnowledgeMap() {
@@ -9499,9 +9507,9 @@ class AppController {
       }
 
       highlightQuery(text, query) {
-        if (!query) return text;
-        const qEsc = query.replace(/[.*+?^$\{}()|[\]\\]/g, '\\$&');
-        return text.replace(new RegExp(`(${qEsc})`, 'gi'), '<mark style="background: rgba(245, 158, 11, 0.4); color: #fff; padding: 0 2px; border-radius: 3px;">$1</mark>');
+        if (!query) return this.escapeHtml(text);
+        const qEsc = this.escapeHtml(query).replace(/[.*+?^$\{}()|[\]\\]/g, '\\$&');
+        return this.escapeHtml(text).replace(new RegExp(`(${qEsc})`, 'gi'), '<mark style="background: rgba(245, 158, 11, 0.4); color: #fff; padding: 0 2px; border-radius: 3px;">$1</mark>');
       }
 
       // ============================================================
@@ -10886,7 +10894,7 @@ ${parts.map(part => {
               <h3 style="margin: 0; font-size: 1.2rem;">📖 รายการบทเรียนและข้อสอบ (${filteredLessons.length} บทเรียน)</h3>
               <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                 <input type="text" id="lesson-search-input" placeholder="🔍 ค้นหาหัวข้อ / คีย์เวิร์ด..." 
-                  value="${this.lessonSearchQuery || ''}"
+                  value="${this.escapeHtml(this.lessonSearchQuery || '')}"
                   oninput="app.searchLessons(this.value)" 
                   style="background: rgba(0,0,0,0.35); border: 1px solid var(--card-border); color: #fff; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem; width: 220px; outline: none;">
                 <small style="color: var(--text-muted);">6 ระดับความเชี่ยวชาญ</small>
@@ -11025,7 +11033,7 @@ ${parts.map(part => {
                 </div>
                 <span id="note-save-indicator" style="font-size: 0.78rem; color: #4ade80;"></span>
               </div>
-              <textarea id="lesson-note-input" placeholder="จดสรุปความเข้าใจ สูตรสำคัญ หรือคีย์เวิร์ดช่วยจำของคุณที่นี่... (ระบบจะบันทึกอัตโนมัติ)" style="width: 100%; min-height: 85px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: #f8fafc; padding: 0.75rem; font-family: inherit; font-size: 0.9rem; resize: vertical;" oninput="app.saveLessonNote('${disc.id}_${idxStr}', this.value)">${this.getLessonNote(`${disc.id}_${idxStr}`)}</textarea>
+              <textarea id="lesson-note-input" placeholder="จดสรุปความเข้าใจ สูตรสำคัญ หรือคีย์เวิร์ดช่วยจำของคุณที่นี่... (ระบบจะบันทึกอัตโนมัติ)" style="width: 100%; min-height: 85px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: #f8fafc; padding: 0.75rem; font-family: inherit; font-size: 0.9rem; resize: vertical;" oninput="app.saveLessonNote('${disc.id}_${idxStr}', this.value)">${this.escapeHtml(this.getLessonNote(`${disc.id}_${idxStr}`))}</textarea>
             </div>
 
             
@@ -12240,7 +12248,7 @@ ${parts.map(part => {
                   </h2>
                   <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.4rem; font-size: 0.9rem;">
                     <span style="color: #fbbf24; font-weight: 800;">🪙 สะสม: ${currentCoins.toLocaleString()} OmniCoins</span>
-                    <span style="color: #38bdf8; font-weight: 700;">🏷️ ฉายา: ${equippedTitle}</span>
+                    <span style="color: #38bdf8; font-weight: 700;">🏷️ ฉายา: ${this.escapeHtml(equippedTitle)}</span>
                     <span style="color: #4ade80;">ปลดล็อกแล้ว ${claimedRewards.length}/7 ขั้นยศ</span>
                   </div>
                 </div>
@@ -12356,7 +12364,7 @@ ${parts.map(part => {
                 <div style="display: flex; align-items: center; gap: 1rem;">
                   <div style="text-align: right;">
                     <div style="font-size: 0.75rem; color: var(--text-muted);">พรีวิวอวาตาร์ของคุณ:</div>
-                    <div style="font-weight: 700; color: #38bdf8; font-size: 0.85rem;">${equippedTitle}</div>
+                    <div style="font-weight: 700; color: #38bdf8; font-size: 0.85rem;">${this.escapeHtml(equippedTitle)}</div>
                   </div>
                   <div>
                     ${this.profileAvatarMarkup(auth.currentUser)}
@@ -12493,8 +12501,8 @@ ${parts.map(part => {
                       <div class="table-user-cell">
                         ${this.profileAvatarMarkup(user, 'table-avatar')}
                         <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                          <span style="font-weight: 700; color: #fff;">${user.username}</span>
-                          ${(user.equippedTitle || user.title) ? `<span style="font-size: 0.7rem; color: #38bdf8; font-weight: 600;">${user.equippedTitle || user.title}</span>` : ''}
+                          <span style="font-weight: 700; color: #fff;">${this.escapeHtml(user.username)}</span>
+                          ${(user.equippedTitle || user.title) ? `<span style="font-size: 0.7rem; color: #38bdf8; font-weight: 600;">${this.escapeHtml(user.equippedTitle || user.title)}</span>` : ''}
                         </div>
                       </div>
                     </td>
@@ -12545,15 +12553,15 @@ ${parts.map(part => {
 
             ${auth.currentUser.email ? `
               <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.06); padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.82rem; margin: 0.35rem 0 0.75rem 0; border: 1px solid rgba(255,255,255,0.12);">
-                <span>✉️ ${auth.currentUser.email}</span>
+                <span>✉️ ${this.escapeHtml(auth.currentUser.email)}</span>
                 ${auth.currentUser.emailVerified ? '<span style="color: #4ade80; font-weight: 700;">✅ ยืนยันแล้ว</span>' : ''}
-                ${auth.currentUser.socialProvider ? `<span style="color: #38bdf8; font-weight: 700; text-transform: capitalize;">🌐 ${auth.currentUser.socialProvider}</span>` : ''}
+                ${auth.currentUser.socialProvider ? `<span style="color: #38bdf8; font-weight: 700; text-transform: capitalize;">🌐 ${this.escapeHtml(auth.currentUser.socialProvider)}</span>` : ''}
               </div>
             ` : ''}
-            <h2>${auth.currentUser.username} ${auth.currentUser.role === 'admin' ? '<span style="background: #38bdf8; color: #000; font-size: 0.75rem; vertical-align: middle; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 5px;">ADMIN</span>' : ''}</h2>
+            <h2>${this.escapeHtml(auth.currentUser.username)} ${auth.currentUser.role === 'admin' ? '<span style="background: #38bdf8; color: #000; font-size: 0.75rem; vertical-align: middle; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 5px;">ADMIN</span>' : ''}</h2>
             <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; color: #38bdf8; font-weight: 700; margin: 0.2rem 0 0.8rem 0;">
               <span>🏷️ ฉายา:</span>
-              <span>${this.getEquippedTitle ? this.getEquippedTitle() : '🌱 ผู้เริ่มแสวงปัญญา'}</span>
+              <span>${this.escapeHtml(this.getEquippedTitle ? this.getEquippedTitle() : '🌱 ผู้เริ่มแสวงปัญญา')}</span>
             </div>
             ${(() => {
               const r = getRankTierData(auth.currentUser.xp || 0);
@@ -12743,9 +12751,9 @@ ${parts.map(part => {
                 <tbody>
                   ${(auth.currentUser ? this.tickets.filter(t => t.userId === auth.currentUser.id) : []).map(t => `
                     <tr>
-                      <td><strong style="color: #fff;">${t.subject}</strong><br><small style="color: var(--text-muted);">${t.message}</small></td>
-                      <td><span class="status-chip status-${t.status}">${t.status}</span></td>
-                      <td>${t.reply ? `<span style="color: #38bdf8;">💬 ${t.reply}</span>` : '<span style="color: var(--text-muted);">รอการตอบกลับ</span>'}</td>
+                      <td><strong style="color: #fff;">${this.escapeHtml(t.subject)}</strong><br><small style="color: var(--text-muted);">${this.escapeHtml(t.message)}</small></td>
+                      <td><span class="status-chip status-${this.escapeHtml(t.status)}">${this.escapeHtml(t.status)}</span></td>
+                      <td>${t.reply ? `<span style="color: #38bdf8;">💬 ${this.escapeHtml(t.reply)}</span>` : '<span style="color: var(--text-muted);">รอการตอบกลับ</span>'}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -13000,9 +13008,9 @@ ${parts.map(part => {
               <tbody>
                 ${this.tickets.map((t, idx) => `
                   <tr>
-                    <td><strong>${t.user}</strong></td>
-                    <td><strong style="color: #fff;">${t.subject}</strong><br><small style="color: var(--text-muted);">${t.message}</small></td>
-                    <td><span class="status-chip status-${t.status}">${t.status}</span></td>
+                    <td><strong>${this.escapeHtml(t.user)}</strong></td>
+                    <td><strong style="color: #fff;">${this.escapeHtml(t.subject)}</strong><br><small style="color: var(--text-muted);">${this.escapeHtml(t.message)}</small></td>
+                    <td><span class="status-chip status-${this.escapeHtml(t.status)}">${this.escapeHtml(t.status)}</span></td>
                     <td style="text-align: right;">
                       <button class="btn btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;" onclick="app.adminReplyTicket(${idx})">💬 ตอบกลับ</button>
                     </td>
@@ -13030,13 +13038,13 @@ ${parts.map(part => {
                     <td>
                       <div class="table-user-cell">
                         <span class="table-avatar">${this.avatarMarkup(user.avatar)}</span>
-                        <span>${user.username}</span>
+                        <span>${this.escapeHtml(user.username)}</span>
                       </div>
                     </td>
                     <td>${user.role === 'admin' ? '<span style="color: #38bdf8; font-weight: 700;">ADMIN</span>' : 'USER'}</td>
                     <td>LV. ${this.getLevelForXp(user.xp || 0)} (${user.xp || 0} EXP)</td>
                     <td style="text-align: right;">
-                      ${user.role === 'admin' ? '<button class="btn btn-outline" disabled style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Superuser</button>' : `<button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem; color: #fbbf24;" onclick="app.showToast('จัดการ EXP ให้ ${user.username} สำเร็จ!')">จัดการ EXP ⭐</button><button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="auth.deleteUser(${index})">ลบบัญชี</button>`}
+                      ${user.role === 'admin' ? '<button class="btn btn-outline" disabled style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Superuser</button>' : `<button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem; color: #fbbf24;" onclick="app.showToast('จัดการ EXP ให้ ' + auth.users[${index}].username + ' สำเร็จ!')">จัดการ EXP ⭐</button><button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="auth.deleteUser(${index})">ลบบัญชี</button>`}
                     </td>
                   </tr>
                 `).join('')}
