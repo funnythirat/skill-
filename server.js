@@ -16,7 +16,9 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.mp3': 'audio/mpeg',
-  '.wav': 'audio/wav'
+  '.wav': 'audio/wav',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.woff2': 'font/woff2'
 };
 
 const server = http.createServer((req, res) => {
@@ -58,8 +60,26 @@ const server = http.createServer((req, res) => {
     });
 
     const stream = fs.createReadStream(filePath);
+    stream.on('error', (streamErr) => {
+      console.error('Stream error for ' + filePath + ':', streamErr.message);
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('500 Internal Server Error');
+      } else {
+        res.destroy();
+      }
+    });
     stream.pipe(res);
   });
+});
+
+server.on('error', (err) => {
+  if (err && err.code === 'EADDRINUSE') {
+    console.error('Port ' + PORT + ' is already in use. Close the existing server or change PORT.');
+  } else {
+    console.error('Server error:', err);
+  }
+  process.exit(1);
 });
 
 server.listen(PORT, '127.0.0.1', () => {
