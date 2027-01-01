@@ -1,0 +1,443 @@
+// ==============================================================================
+// OmniVerse Academy — Practice Data
+// 1) PERIODIC_ELEMENTS: All 118 IUPAC Elements (standard 18-col coordinates)
+// 2) CODING_CHALLENGES: 8 Progressive JS Algorithm Challenges (15-30 XP)
+// 3) CODING_SNIPPETS: 4 Free Sandbox Presets (3 JS + 1 HTML/CSS/JS Preview)
+// ==============================================================================
+(function () {
+  // Tuple: [z, sym, nameEn, nameTh, mass, cat, row, col, mp(K), bp(K), en, config, use]
+  const rawElements = [
+    // Period 1
+    [1,'H','Hydrogen','ไฮโดรเจน',1.008,'nonmetal',1,1,14,20,2.20,'1s1','เชื้อเพลิงจรวด เซลล์เชื้อเพลิง และการสังเคราะห์แอมโมเนีย'],
+    [2,'He','Helium','ฮีเลียม',4.0026,'noble',1,18,null,4,null,'1s2','หล่อเย็นเครื่อง MRI และใช้บรรจุบอลลูนตรวจอากาศ'],
+    // Period 2
+    [3,'Li','Lithium','ลิเทียม',6.94,'alkali',2,1,454,1603,0.98,'[He] 2s1','แบตเตอรี่ลิเทียมไอออนในมือถือและรถยนต์ไฟฟ้า'],
+    [4,'Be','Beryllium','เบริลเลียม',9.0122,'alkaline',2,2,1560,2742,1.57,'[He] 2s2','ชิ้นส่วนอากาศยาน กระจกกล้องอวกาศ JWST และหน้าต่างรังสีเอกซ์'],
+    [5,'B','Boron','โบรอน',10.81,'metalloid',2,13,2349,4200,2.04,'[He] 2s2 2p1','แก้วโบโรซิลิเกต ใยแก้วนำแสง และสารเจือเซมิคอนดักเตอร์'],
+    [6,'C','Carbon','คาร์บอน',12.011,'nonmetal',2,14,3915,3915,2.55,'[He] 2s2 2p2','แกนหลักของสิ่งมีชีวิต เพชร กราฟีน และคาร์บอนไฟเบอร์'],
+    [7,'N','Nitrogen','ไนโตรเจน',14.007,'nonmetal',2,15,63,77,3.04,'[He] 2s2 2p3','ปุ๋ยเคมี บรรยากาศโลก 78% และไนโตรเจนเหลวแช่แข็ง'],
+    [8,'O','Oxygen','ออกซิเจน',15.999,'nonmetal',2,16,54,90,3.44,'[He] 2s2 2p4','การหายใจ การเผาไหม้ และกระบวนการผลิตเหล็ก'],
+    [9,'F','Fluorine','ฟลูออรีน',18.998,'halogen',2,17,53,85,3.98,'[He] 2s2 2p5','ฟลูออไรด์ในยาสีฟัน เทฟลอน และอุตสาหกรรมเซมิคอนดักเตอร์'],
+    [10,'Ne','Neon','นีออน',20.180,'noble',2,18,25,27,null,'[He] 2s2 2p6','ป้ายไฟนีออน และเลเซอร์ความแม่นยำสูง'],
+    // Period 3
+    [11,'Na','Sodium','โซเดียม',22.990,'alkali',3,1,371,1156,0.93,'[Ne] 3s1','เกลือแกง (NaCl) ส่งสัญญาณประสาท และหลอดไฟถนน'],
+    [12,'Mg','Magnesium','แมกนีเซียม',24.305,'alkaline',3,2,923,1363,1.31,'[Ne] 3s2','โลหะผสมน้ำหนักเบา โครงรถแข่ง และแกนกลางคลอโรฟิลล์'],
+    [13,'Al','Aluminum','อะลูมิเนียม',26.982,'post-transition',3,13,933,2792,1.61,'[Ne] 3s2 3p1','โครงสร้างเครื่องบิน กระป๋องเครื่องดื่ม และสายส่งไฟฟ้า'],
+    [14,'Si','Silicon','ซิลิคอน',28.085,'metalloid',3,14,1687,3538,1.90,'[Ne] 3s2 3p2','ชิปประมวลผล CPU/GPU โซลาร์เซลล์ และแก้ว'],
+    [15,'P','Phosphorus','ฟอสฟอรัส',30.974,'nonmetal',3,15,317,554,2.19,'[Ne] 3s2 3p3','โครงสร้าง DNA/ATP ปุ๋ยเกษตร และก้านไม้ขีด'],
+    [16,'S','Sulfur','กำมะถัน',32.06,'nonmetal',3,16,388,718,2.58,'[Ne] 3s2 3p4','กรดซัลฟิวริก การวัลคาไนซ์ยาง และยารักษาโรค'],
+    [17,'Cl','Chlorine','คลอรีน',35.45,'halogen',3,17,172,239,3.16,'[Ne] 3s2 3p5','ฆ่าเชื้อน้ำประปา พลาสติก PVC และสารฟอกขาว'],
+    [18,'Ar','Argon','อาร์กอน',39.948,'noble',3,18,84,87,null,'[Ne] 3s2 3p6','ก๊าซปกคลุมการเชื่อมโลหะ และบรรจุหลอดไส้'],
+    // Period 4
+    [19,'K','Potassium','โพแทสเซียม',39.098,'alkali',4,1,337,1032,0.82,'[Ar] 4s1','ปุ๋ยเคมี การทำงานของกล้ามเนื้อและหัวใจ'],
+    [20,'Ca','Calcium','แคลเซียม',40.078,'alkaline',4,2,1115,1757,1.00,'[Ar] 4s2','กระดูก ฟัน ปูนซีเมนต์ และหินปูน'],
+    [21,'Sc','Scandium','สแกนเดียม',44.956,'transition',4,3,1814,3109,1.36,'[Ar] 3d1 4s2','โลหะผสมเบาพิเศษสำหรับอากาศยานและอุปกรณ์กีฬา'],
+    [22,'Ti','Titanium','ไทเทเนียม',47.867,'transition',4,4,1941,3560,1.54,'[Ar] 3d2 4s2','วัสดุฝังในร่างกาย ยานอวกาศ และสีขาวไทเทเนียมไดออกไซด์'],
+    [23,'V','Vanadium','วาเนเดียม',50.942,'transition',4,5,2183,3680,1.63,'[Ar] 3d3 4s2','เหล็กกล้าความแข็งแรงสูงและแบตเตอรี่เก็บพลังงานระดับกริด'],
+    [24,'Cr','Chromium','โครเมียม',51.996,'transition',4,6,2180,2944,1.66,'[Ar] 3d5 4s1','สเตนเลสสตีลกันสนิมและการชุบโครเมียม'],
+    [25,'Mn','Manganese','แมงกานีส',54.938,'transition',4,7,1519,2334,1.55,'[Ar] 3d5 4s2','การผลิตเหล็กกล้า ถ่านอัลคาไลน์ และแบตเตอรี่ EV'],
+    [26,'Fe','Iron','เหล็ก',55.845,'transition',4,8,1811,3134,1.83,'[Ar] 3d6 4s2','โครงสร้างอาคาร ยานยนต์ และฮีโมโกลบินในเลือด'],
+    [27,'Co','Cobalt','โคบอลต์',58.933,'transition',4,9,1768,3200,1.88,'[Ar] 3d7 4s2','ขั้วแคโทดแบตเตอรี่ลิเทียม แม่เหล็ก และสีน้ำเงินโคบอลต์'],
+    [28,'Ni','Nickel','นิกเกิล',58.693,'transition',4,10,1728,3186,1.91,'[Ar] 3d8 4s2','สเตนเลส เหรียญกษาปณ์ และแบตเตอรี่รถไฟฟ้า'],
+    [29,'Cu','Copper','ทองแดง',63.546,'transition',4,11,1358,2835,1.90,'[Ar] 3d10 4s1','สายไฟฟ้า แผงวงจร PCB และระบบท่อน้ำ'],
+    [30,'Zn','Zinc','สังกะสี',65.38,'transition',4,12,693,1180,1.65,'[Ar] 3d10 4s2','ชุบกันสนิม (กัลวาไนซ์) ทองเหลือง และเอนไซม์ในร่างกาย'],
+    [31,'Ga','Gallium','แกลเลียม',69.723,'post-transition',4,13,303,2477,1.81,'[Ar] 3d10 4s2 4p1','หลอด LED (GaN) และชิปความถี่สูงสำหรับ 5G/เรดาร์'],
+    [32,'Ge','Germanium','เจอร์เมเนียม',72.63,'metalloid',4,14,1211,3106,2.01,'[Ar] 3d10 4s2 4p2','ใยแก้วนำแสง เลนส์อินฟราเรด และทรานซิสเตอร์ยุคแรก'],
+    [33,'As','Arsenic','สารหนู',74.922,'metalloid',4,15,1090,887,2.18,'[Ar] 3d10 4s2 4p3','สารประกอบ GaAs ในโซลาร์เซลล์อวกาศและไมโครเวฟ'],
+    [34,'Se','Selenium','ซีลีเนียม',78.971,'nonmetal',4,16,494,958,2.55,'[Ar] 3d10 4s2 4p4','เครื่องถ่ายเอกสาร แชมพูขจัดรังแค และแร่ธาตุต้านอนุมูลอิสระ'],
+    [35,'Br','Bromine','โบรมีน',79.904,'halogen',4,17,266,332,2.96,'[Ar] 3d10 4s2 4p5','สารหน่วงไฟ ฟิล์มถ่ายภาพ และเคมีวิเคราะห์ (ของเหลวที่อุณหภูมิห้อง)'],
+    [36,'Kr','Krypton','คริปทอน',83.798,'noble',4,18,116,120,3.00,'[Ar] 3d10 4s2 4p6','หลอดแฟลชความเร็วสูง หน้าต่างฉนวนกันความร้อน และเครื่องยนต์ไอออน'],
+    // Period 5
+    [37,'Rb','Rubidium','รูบิเดียม',85.468,'alkali',5,1,312,961,0.82,'[Kr] 5s1','นาฬิกาอะตอมความแม่นยำสูงในดาวเทียม GPS'],
+    [38,'Sr','Strontium','สตรอนเชียม',87.62,'alkaline',5,2,1050,1655,0.95,'[Kr] 5s2','พลุสีแดงสดและนาฬิกาอะตอมออปติคอล'],
+    [39,'Y','Yttrium','อิตเทรียม',88.906,'transition',5,3,1799,3618,1.22,'[Kr] 4d1 5s2','เลเซอร์ YAG ฟอสเฟอร์ในจอภาพ และตัวนำยิ่งยวด'],
+    [40,'Zr','Zirconium','เซอร์โคเนียม',91.224,'transition',5,4,2128,4682,1.33,'[Kr] 4d2 5s2','ปลอกเชื้อเพลิงนิวเคลียร์และเซรามิกทันตกรรม'],
+    [41,'Nb','Niobium','ไนโอเบียม',92.906,'transition',5,5,2750,5017,1.60,'[Kr] 4d4 5s1','แม่เหล็กตัวนำยิ่งยวดในเครื่อง MRI และเครื่องเร่งอนุภาค'],
+    [42,'Mo','Molybdenum','โมลิบดีนัม',95.95,'transition',5,6,2896,4912,2.16,'[Kr] 4d5 5s1','เหล็กกล้าทนความร้อนสูงและสารหล่อลื่นอุตสาหกรรม'],
+    [43,'Tc','Technetium','เทคนีเชียม',98,'transition',5,7,2430,4538,1.90,'[Kr] 4d5 5s2','ไอโซโทป Tc-99m ใช้สแกนวินิจฉัยโรคในเวชศาสตร์นิวเคลียร์'],
+    [44,'Ru','Ruthenium','รูทีเนียม',101.07,'transition',5,8,2607,4423,2.20,'[Kr] 4d7 5s1','ตัวเร่งปฏิกิริยาและหน้าสัมผัสไฟฟ้าทนการสึกหรอ'],
+    [45,'Rh','Rhodium','โรเดียม',102.91,'transition',5,9,2237,3968,2.28,'[Kr] 4d8 5s1','แคตาไลติกคอนเวอร์เตอร์ลดมลพิษและเคลือบเครื่องประดับ'],
+    [46,'Pd','Palladium','แพลเลเดียม',106.42,'transition',5,10,1828,3236,2.20,'[Kr] 4d10','ตัวเร่งปฏิกิริยาเคมีอินทรีย์และตัวกรองไฮโดรเจน'],
+    [47,'Ag','Silver','เงิน',107.87,'transition',5,11,1235,2435,1.93,'[Kr] 4d10 5s1','ตัวนำไฟฟ้าสูงสุด เครื่องประดับ และสารต้านแบคทีเรีย'],
+    [48,'Cd','Cadmium','แคดเมียม',112.41,'transition',5,12,594,1040,1.69,'[Kr] 4d10 5s2','โซลาร์เซลล์ CdTe และแบตเตอรี่ NiCd (มีพิษสูง)'],
+    [49,'In','Indium','อินเดียม',114.82,'post-transition',5,13,430,2345,1.78,'[Kr] 4d10 5s2 5p1','สารเคลือบใส ITO ในหน้าจอสัมผัสสมาร์ตโฟนและทีวี'],
+    [50,'Sn','Tin','ดีบุก',118.71,'post-transition',5,14,505,2875,1.96,'[Kr] 4d10 5s2 5p2','ตะกั่วบัดกรีวงจรอิเล็กทรอนิกส์และเคลือบกระป๋องอาหาร'],
+    [51,'Sb','Antimony','พลวง',121.76,'metalloid',5,15,904,1860,2.05,'[Kr] 4d10 5s2 5p3','สารหน่วงไฟในพลาสติกและแผ่นโลหะผสมแบตเตอรี่'],
+    [52,'Te','Tellurium','เทลลูเรียม',127.60,'metalloid',5,16,723,1261,2.10,'[Kr] 4d10 5s2 5p4','แผงโซลาร์เซลล์ CdTe และอุปกรณ์เทอร์โมอิเล็กทริก'],
+    [53,'I','Iodine','ไอโอดีน',126.90,'halogen',5,17,387,457,2.66,'[Kr] 4d10 5s2 5p5','ฮอร์โมนไทรอยด์ ยาฆ่าเชื้อ และฟิล์มโพลาไรซ์หน้าจอ LCD'],
+    [54,'Xe','Xenon','ซีนอน',131.29,'noble',5,18,161,165,2.60,'[Kr] 4d10 5s2 5p6','เครื่องยนต์ไอออนของยานอวกาศและไฟหน้าซีนอน'],
+    // Period 6 (main + Hf..Rn; La..Lu in row 9)
+    [55,'Cs','Cesium','ซีเซียม',132.91,'alkali',6,1,302,944,0.79,'[Xe] 6s1','นิยามวินาทีมาตรฐานสากลในนาฬิกาอะตอมซีเซียม'],
+    [56,'Ba','Barium','แบเรียม',137.33,'alkaline',6,2,1000,2170,0.89,'[Xe] 6s2','สารทึบรังสีเอกซ์ระบบทางเดินอาหารและพลุสีเขียว'],
+    [72,'Hf','Hafnium','แฮฟเนียม',178.49,'transition',6,4,2506,4876,1.30,'[Xe] 4f14 5d2 6s2','ฉนวน high-k ในชิปทรานซิสเตอร์ระดับนาโนเมตร'],
+    [73,'Ta','Tantalum','แทนทาลัม',180.95,'transition',6,5,3290,5731,1.50,'[Xe] 4f14 5d3 6s2','ตัวเก็บประจุขนาดจิ๋วในสมาร์ตโฟนและวัสดุทางการแพทย์'],
+    [74,'W','Tungsten','ทังสเตน',183.84,'transition',6,6,3695,5828,2.36,'[Xe] 4f14 5d4 6s2','จุดหลอมเหลวสูงสุด ใช้ทำหัวเชื่อม เกราะ และไส้หลอด'],
+    [75,'Re','Rhenium','รีเนียม',186.21,'transition',6,7,3459,5869,1.90,'[Xe] 4f14 5d5 6s2','ซูเปอร์อัลลอยในใบพัดเครื่องยนต์ไอพ่นและตัวเร่งปฏิกิริยา'],
+    [76,'Os','Osmium','ออสเมียม',190.23,'transition',6,8,3306,5285,2.20,'[Xe] 4f14 5d6 6s2','ธาตุที่มีความหนาแน่นสูงสุด ใช้ทำปลายปากกาและหน้าสัมผัส'],
+    [77,'Ir','Iridium','อิริเดียม',192.22,'transition',6,9,2719,4701,2.20,'[Xe] 4f14 5d7 6s2','หัวเทียนทนความร้อนและเบ้าหลอมผลึก (พบมากในชั้นอุกกาบาต K-Pg)'],
+    [78,'Pt','Platinum','แพลทินัม',195.08,'transition',6,10,2041,4098,2.28,'[Xe] 4f14 5d9 6s1','ตัวเร่งปฏิกิริยาเซลล์เชื้อเพลิง ยาเคมีบำบัด และเครื่องประดับ'],
+    [79,'Au','Gold','ทองคำ',196.97,'transition',6,11,1337,3129,2.54,'[Xe] 4f14 5d10 6s1','ขั้วต่อวงจรไม่เป็นสนิม ฟิล์มสะท้อนความร้อนดาวเทียม และทุนสำรอง'],
+    [80,'Hg','Mercury','ปรอท',200.59,'transition',6,12,234,630,2.00,'[Xe] 4f14 5d10 6s2','โลหะชนิดเดียวที่เป็นของเหลวที่อุณหภูมิห้อง (ต้องควบคุมพิษเข้มงวด)'],
+    [81,'Tl','Thallium','แทลเลียม',204.38,'post-transition',6,13,577,1746,1.62,'[Xe] 4f14 5d10 6s2 6p1','เลนส์อินฟราเรดและเครื่องตรวจจับรังสีแกมมา (มีพิษสูง)'],
+    [82,'Pb','Lead','ตะกั่ว',207.2,'post-transition',6,14,601,2022,2.33,'[Xe] 4f14 5d10 6s2 6p2','โล่ป้องกันรังสีเอกซ์และแบตเตอรี่ตะกั่ว-กรดในรถยนต์'],
+    [83,'Bi','Bismuth','บิสมัท',208.98,'post-transition',6,15,545,1837,2.02,'[Xe] 4f14 5d10 6s2 6p3','ยารักษาอาการท้องเสียและโลหะผสมจุดหลอมเหลวต่ำไร้สารตะกั่ว'],
+    [84,'Po','Polonium','โพโลเนียม',209,'post-transition',6,16,527,1235,2.00,'[Xe] 4f14 5d10 6s2 6p4','แหล่งกำเนิดความร้อนขนาดเล็กและกำจัดไฟฟ้าสถิต (กัมมันตรังสีสูง)'],
+    [85,'At','Astatine','แอสทาทีน',210,'halogen',6,17,575,610,2.20,'[Xe] 4f14 5d10 6s2 6p5','ธาตุธรรมชาติที่หายากที่สุดบนโลก ศึกษาเพื่อบำบัดมะเร็ง'],
+    [86,'Rn','Radon','เรดอน',222,'noble',6,18,202,211,2.20,'[Xe] 4f14 5d10 6s2 6p6','ก๊าซกัมมันตรังสีจากการสลายตัวของยูเรเนียมในหินและดิน'],
+    // Period 7 (main + Rf..Og; Ac..Lr in row 10)
+    [87,'Fr','Francium','แฟรนเซียม',223,'alkali',7,1,300,950,0.70,'[Rn] 7s1','โลหะแอลคาไลกัมมันตรังสีที่หายากและไม่เสถียรอย่างยิ่ง'],
+    [88,'Ra','Radium','เรเดียม',226,'alkaline',7,2,973,2010,0.90,'[Rn] 7s2','ธาตุกัมมันตรังสีที่มารี กูรีค้นพบ ใช้ศึกษาฟิสิกส์นิวเคลียร์'],
+    [104,'Rf','Rutherfordium','รัทเทอร์ฟอร์เดียม',267,'transition',7,4,2400,5800,null,'[Rn] 5f14 6d2 7s2','ธาตุสังเคราะห์ในห้องทดลอง ตั้งชื่อตามเออร์เนสต์ รัทเทอร์ฟอร์ด'],
+    [105,'Db','Dubnium','ดุบเนียม',268,'transition',7,5,null,null,null,'[Rn] 5f14 6d3 7s2','ธาตุสังเคราะห์หนักยิ่งยวดสำหรับวิจัยนิวเคลียส'],
+    [106,'Sg','Seaborgium','ซีบอร์เกียม',269,'transition',7,6,null,null,null,'[Rn] 5f14 6d4 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามเกลนน์ ที. ซีบอร์ก'],
+    [107,'Bh','Bohrium','โบห์เรียม',270,'transition',7,7,null,null,null,'[Rn] 5f14 6d5 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามนีลส์ โบร์'],
+    [108,'Hs','Hassium','แฮสเซียม',277,'transition',7,8,null,null,null,'[Rn] 5f14 6d6 7s2','ธาตุสังเคราะห์ที่มีครึ่งชีวิตสั้นระดับวินาที'],
+    [109,'Mt','Meitnerium','ไมต์เนอเรียม',278,'transition',7,9,null,null,null,'[Rn] 5f14 6d7 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามลิเซอ ไมต์เนอร์'],
+    [110,'Ds','Darmstadtium','ดาร์มชตัดเทียม',281,'transition',7,10,null,null,null,'[Rn] 5f14 6d8 7s2','ธาตุสังเคราะห์จากศูนย์วิจัย GSI เมืองดาร์มชตัดท์'],
+    [111,'Rg','Roentgenium','เรินต์เกเนียม',282,'transition',7,11,null,null,null,'[Rn] 5f14 6d9 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามผู้ค้นพบรังสีเอกซ์'],
+    [112,'Cn','Copernicium','โคเปอร์นิเซียม',285,'transition',7,12,283,340,null,'[Rn] 5f14 6d10 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามนิโคลัส โคเปอร์นิคัส'],
+    [113,'Nh','Nihonium','นิโฮเนียม',286,'post-transition',7,13,700,1400,null,'[Rn] 5f14 6d10 7s2 7p1','ธาตุแรกที่ค้นพบในทวีปเอเชีย (สถาบัน RIKEN ญี่ปุ่น)'],
+    [114,'Fl','Flerovium','ฟลีโรเวียม',289,'post-transition',7,14,200,380,null,'[Rn] 5f14 6d10 7s2 7p2','ธาตุหนักยิ่งยวดใกล้เขต "เกาะแห่งเสถียรภาพ"'],
+    [115,'Mc','Moscovium','มอสโกเวียม',290,'post-transition',7,15,670,1400,null,'[Rn] 5f14 6d10 7s2 7p3','ธาตุสังเคราะห์ที่มีครึ่งชีวิตสั้นมากในงานวิจัยฟิสิกส์'],
+    [116,'Lv','Livermorium','ลิเวอร์มอเรียม',293,'post-transition',7,16,709,1085,null,'[Rn] 5f14 6d10 7s2 7p4','ธาตุสังเคราะห์จากความร่วมมือ LLNL และ JINR'],
+    [117,'Ts','Tennessine','เทนเนสซีน',294,'halogen',7,17,723,883,null,'[Rn] 5f14 6d10 7s2 7p5','ธาตุสังเคราะห์หมู่แฮโลเจนหนักที่สุดที่ค้นพบแล้ว'],
+    [118,'Og','Oganesson','ออกาเนสซอน',294,'noble',7,18,325,450,null,'[Rn] 5f14 6d10 7s2 7p6','ธาตุที่มีเลขอะตอมสูงสุดที่ได้รับการรับรองอย่างเป็นทางการ'],
+    // Lanthanides (Row 9, Col 4..18)
+    [57,'La','Lanthanum','แลนทานัม',138.91,'lanthanide',9,4,1193,3737,1.10,'[Xe] 5d1 6s2','เลนส์กล้องถ่ายภาพคุณภาพสูงและแบตเตอรี่ NiMH'],
+    [58,'Ce','Cerium','ซีเรียม',140.12,'lanthanide',9,5,1068,3716,1.12,'[Xe] 4f1 5d1 6s2','ผงขัดกระจกความแม่นยำสูงและแคตาไลติกคอนเวอร์เตอร์'],
+    [59,'Pr','Praseodymium','เพรซีโอดิเมียม',140.91,'lanthanide',9,6,1208,3793,1.13,'[Xe] 4f3 6s2','แม่เหล็กกำลังสูงและแว่นกันแสงช่างเป่าแก้ว'],
+    [60,'Nd','Neodymium','นีโอดิเมียม',144.24,'lanthanide',9,7,1297,3347,1.14,'[Xe] 4f4 6s2','แม่เหล็กถาวรที่แรงที่สุดในมอเตอร์รถ EV กังหันลม และหูฟัง'],
+    [61,'Pm','Promethium','โพรมีเทียม',145,'lanthanide',9,8,1315,3273,1.13,'[Xe] 4f5 6s2','แบตเตอรี่นิวเคลียร์จิ๋วและสารเรืองแสงวิจัย'],
+    [62,'Sm','Samarium','ซาแมเรียม',150.36,'lanthanide',9,9,1345,2067,1.17,'[Xe] 4f6 6s2','แม่เหล็กทนความร้อนสูงสำหรับยานอวกาศและกีตาร์ไฟฟ้า'],
+    [63,'Eu','Europium','ยูโรเพียม',151.96,'lanthanide',9,10,1099,1802,1.20,'[Xe] 4f7 6s2','สารเรืองแสงสีแดงและฟ้าในหน้าจอและหมึกกันปลอมธนบัตร'],
+    [64,'Gd','Gadolinium','แกโดลิเนียม',157.25,'lanthanide',9,11,1585,3546,1.20,'[Xe] 4f7 5d1 6s2','สารทึบแสงเพิ่มความคมชัดในเครื่องสแกน MRI'],
+    [65,'Tb','Terbium','เทอร์เบียม',158.93,'lanthanide',9,12,1629,3503,1.20,'[Xe] 4f9 6s2','สารเรืองแสงสีเขียวและโลหะผสมแม่เหล็กขั้นสูง'],
+    [66,'Dy','Dysprosium','ดิสโพรเซียม',162.50,'lanthanide',9,13,1680,2840,1.22,'[Xe] 4f10 6s2','เสริมเสถียรภาพความร้อนให้แม่เหล็กนีโอดิเมียมในรถ EV'],
+    [67,'Ho','Holmium','โฮลเมียม',164.93,'lanthanide',9,14,1734,2993,1.23,'[Xe] 4f11 6s2','เลเซอร์ศัลยกรรมและแม่เหล็กสนามเข้มสูงสุด'],
+    [68,'Er','Erbium','เออร์เบียม',167.26,'lanthanide',9,15,1802,3141,1.24,'[Xe] 4f12 6s2','เครื่องขยายสัญญาณแสง (EDFA) ในสายเคเบิลอินเทอร์เน็ตใต้ทะเล'],
+    [69,'Tm','Thulium','ทูเลียม',168.93,'lanthanide',9,16,1818,2223,1.25,'[Xe] 4f13 6s2','เครื่องเอกซเรย์แบบพกพาและเลเซอร์ทางการแพทย์'],
+    [70,'Yb','Ytterbium','อิตเทอร์เบียม',173.05,'lanthanide',9,17,1097,1469,1.10,'[Xe] 4f14 6s2','เลเซอร์ไฟเบอร์กำลังสูงและนาฬิกาอะตอมแม่นยำยิ่งยวด'],
+    [71,'Lu','Lutetium','ลูทีเชียม',174.97,'lanthanide',9,18,1925,3675,1.27,'[Xe] 4f14 5d1 6s2','ผลึกตรวจจับรังสีในเครื่องสแกน PET ทางการแพทย์'],
+    // Actinides (Row 10, Col 4..18)
+    [89,'Ac','Actinium','แอกทิเนียม',227,'actinide',10,4,1323,3471,1.10,'[Rn] 6d1 7s2','ต้นกำเนิดธาตุกลุ่มแอกทิไนด์ ใช้ศึกษารังสีรักษามะเร็ง'],
+    [90,'Th','Thorium','ทอเรียม',232.04,'actinide',10,5,2023,5061,1.30,'[Rn] 6d2 7s2','เชื้อเพลิงนิวเคลียร์รุ่นใหม่และโลหะผสมทนความร้อน'],
+    [91,'Pa','Protactinium','โพรแทกทิเนียม',231.04,'actinide',10,6,1841,4300,1.50,'[Rn] 5f2 6d1 7s2','ใช้วิเคราะห์อายุตะกอนใต้ทะเลในงานวิจัยธรณีเคมี'],
+    [92,'U','Uranium','ยูเรเนียม',238.03,'actinide',10,7,1405,4404,1.38,'[Rn] 5f3 6d1 7s2','เชื้อเพลิงหลักในโรงไฟฟ้านิวเคลียร์ทั่วโลก'],
+    [93,'Np','Neptunium','เนปทูเนียม',237,'actinide',10,8,917,4273,1.36,'[Rn] 5f4 6d1 7s2','เครื่องตรวจจับนิวตรอนและสารตั้งต้นผลิต Pu-238'],
+    [94,'Pu','Plutonium','พลูโตเนียม',244,'actinide',10,9,913,3505,1.28,'[Rn] 5f6 7s2','แหล่งพลังงาน RTG ของยานสำรวจ Voyager และดาวอังคาร'],
+    [95,'Am','Americium','อะเมริเซียม',243,'actinide',10,10,1449,2880,1.30,'[Rn] 5f7 7s2','หัวตรวจจับควันไฟชนิดไอออไนเซชันในอาคาร (Am-241)'],
+    [96,'Cm','Curium','คูเรียม',247,'actinide',10,11,1613,3383,1.30,'[Rn] 5f7 6d1 7s2','เครื่องสเปกโตรมิเตอร์รังสีอัลฟาบนรถสำรวจดาวอังคาร'],
+    [97,'Bk','Berkelium','เบอร์คีเลียม',247,'actinide',10,12,1259,2900,1.30,'[Rn] 5f9 7s2','ใช้เป็นเป้าสังเคราะห์ธาตุหนักยิ่งยวด เช่น Tennessine'],
+    [98,'Cf','Californium','แคลิฟอร์เนียม',251,'actinide',10,13,1173,1743,1.30,'[Rn] 5f10 7s2','แหล่งกำเนิดนิวตรอนสำหรับสำรวจแร่และจุดระเบิดเตาปฏิกรณ์'],
+    [99,'Es','Einsteinium','ไอน์สไตเนียม',252,'actinide',10,14,1133,1269,1.30,'[Rn] 5f11 7s2','ธาตุสังเคราะห์สำหรับงานวิจัยเคมีนิวเคลียร์'],
+    [100,'Fm','Fermium','เฟอร์เมียม',257,'actinide',10,15,1800,null,1.30,'[Rn] 5f12 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามเอนริโก แฟร์มี'],
+    [101,'Md','Mendelevium','เมนเดลีเวียม',258,'actinide',10,16,1100,null,1.30,'[Rn] 5f13 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามดมิทรี เมนเดเลเยฟ ผู้คิดตารางธาตุ'],
+    [102,'No','Nobelium','โนเบเลียม',259,'actinide',10,17,1100,null,1.30,'[Rn] 5f14 7s2','ธาตุสังเคราะห์ ตั้งชื่อตามอัลเฟรด โนเบล'],
+    [103,'Lr','Lawrencium','ลอว์เรนเซียม',266,'actinide',10,18,1900,null,1.30,'[Rn] 5f14 7s2 7p1','ธาตุสุดท้ายในชุดแอกทิไนด์ ตั้งชื่อตามเออร์เนสต์ ลอว์เรนซ์']
+  ];
+
+  window.PERIODIC_ELEMENTS = rawElements.map(function (t) {
+    return {
+      z: t[0], sym: t[1], nameEn: t[2], nameTh: t[3], mass: t[4],
+      cat: t[5], row: t[6], col: t[7], mp: t[8], bp: t[9],
+      en: t[10], config: t[11], use: t[12]
+    };
+  });
+
+  window.PERIODIC_CATEGORIES = {
+    all: { label: 'ทั้งหมด (118)', color: '#38bdf8' },
+    alkali: { label: 'โลหะแอลคาไล', color: '#f43f5e' },
+    alkaline: { label: 'แอลคาไลน์เอิร์ท', color: '#fb923c' },
+    transition: { label: 'โลหะทรานซิชัน', color: '#eab308' },
+    'post-transition': { label: 'หลังทรานซิชัน', color: '#2dd4bf' },
+    metalloid: { label: 'กึ่งโลหะ', color: '#4ade80' },
+    nonmetal: { label: 'อโลหะ', color: '#38bdf8' },
+    halogen: { label: 'แฮโลเจน', color: '#818cf8' },
+    noble: { label: 'ก๊าซเฉื่อย', color: '#c084fc' },
+    lanthanide: { label: 'แลนทาไนด์', color: '#f472b6' },
+    actinide: { label: 'แอกทิไนด์', color: '#a78bfa' }
+  };
+
+  window.CODING_CHALLENGES = [
+    {
+      id: 'ch_twosum',
+      tier: 'foundation',
+      tierTh: 'พื้นฐาน',
+      xp: 15,
+      titleTh: '1. คู่เลขบวกได้เป้าหมาย',
+      titleEn: 'Two Sum',
+      fnName: 'twoSum',
+      complexity: 'Time: O(n) | Space: O(n)',
+      desc: 'รับอาร์เรย์จำนวนเต็ม nums และค่าเป้าหมาย target จงคืนค่าอาร์เรย์ตำแหน่ง index [i, j] (โดย i < j) ของตัวเลขสองตัวที่บวกกันแล้วเท่ากับ target พอดี (รับประกันว่ามีคำตอบเดียวเสมอ)',
+      example: 'Input: nums = [2, 7, 11, 15], target = 9\nOutput: [0, 1]  (เพราะ nums[0] + nums[1] = 2 + 7 = 9)',
+      hint: 'ใช้ Map หรือ Object เก็บค่าที่เคยเดินผ่านมาในรูป { ตัวเลข: index } แล้วตรวจว่ามีค่าส่วนเติมเต็ม (target - nums[i]) อยู่ใน Map หรือไม่ เพื่อให้ทำงานจบในรอบเดียว O(n)',
+      starterCode: 'function twoSum(nums, target) {\n  // เขียนโค้ดของคุณที่นี่\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    // TODO: ตรวจสอบว่า seen มี need หรือยัง\n  }\n  return [];\n}',
+      tests: [
+        { args: [[2, 7, 11, 15], 9], expected: [0, 1] },
+        { args: [[3, 2, 4], 6], expected: [1, 2] },
+        { args: [[3, 3], 6], expected: [0, 1] },
+        { args: [[-1, -2, -3, -4, -5], -8], expected: [2, 4] }
+      ]
+    },
+    {
+      id: 'ch_palindrome',
+      tier: 'foundation',
+      tierTh: 'พื้นฐาน',
+      xp: 15,
+      titleTh: '2. ตรวจสอบคำสมมาตร',
+      titleEn: 'Valid Palindrome',
+      fnName: 'isPalindrome',
+      complexity: 'Time: O(n) | Space: O(n) หรือ O(1)',
+      desc: 'รับสตริง s จงตรวจสอบว่าเป็น Palindrome (อ่านจากซ้ายไปขวาเหมือนอ่านจากขวาไปซ้าย) หรือไม่ โดยไม่สนใจช่องว่าง เครื่องหมายวรรคตอน และตัวพิมพ์ใหญ่-เล็ก คืนค่า true หรือ false',
+      example: 'Input: "A man, a plan, a canal: Panama"\nOutput: true',
+      hint: 'กรองเฉพาะตัวอักษรภาษาอังกฤษและตัวเลขด้วย s.toLowerCase().replace(/[^a-z0-9]/g, "") จากนั้นใช้ Two Pointers (ซ้าย/ขวา) เปรียบเทียบเข้าหากัน',
+      starterCode: 'function isPalindrome(s) {\n  const clean = String(s).toLowerCase().replace(/[^a-z0-9]/g, "");\n  // TODO: เทียบตัวหน้าและตัวหลังจนถึงตรงกลาง\n  return false;\n}',
+      tests: [
+        { args: ['A man, a plan, a canal: Panama'], expected: true },
+        { args: ['race a car'], expected: false },
+        { args: [' '], expected: true },
+        { args: ['Was it a car or a cat I saw?'], expected: true },
+        { args: ['12321'], expected: true }
+      ]
+    },
+    {
+      id: 'ch_fizzbuzz',
+      tier: 'beginner',
+      tierTh: 'ขั้นต้น',
+      xp: 20,
+      titleTh: '3. เกมคณิตศาสตร์ FizzBuzz',
+      titleEn: 'FizzBuzz Array',
+      fnName: 'fizzBuzz',
+      complexity: 'Time: O(n) | Space: O(n)',
+      desc: 'รับจำนวนเต็มบวก n จงคืนอาร์เรย์ความยาว n (สำหรับเลข 1 ถึง n) โดย:\n• หารด้วย 3 และ 5 ลงตัว → ใส่ "FizzBuzz"\n• หารด้วย 3 ลงตัว → ใส่ "Fizz"\n• หารด้วย 5 ลงตัว → ใส่ "Buzz"\n• กรณีอื่นๆ → ใส่ตัวเลขนั้นเป็นชนิด Number (เช่น 1, 2, "Fizz", 4, "Buzz")',
+      example: 'Input: n = 5\nOutput: [1, 2, "Fizz", 4, "Buzz"]',
+      hint: 'อย่าลืมตรวจสอบเงื่อนไข i % 15 === 0 (หารทั้ง 3 และ 5 ลงตัว) เป็นเงื่อนไขแรกสุด ก่อนตรวจ % 3 หรือ % 5',
+      starterCode: 'function fizzBuzz(n) {\n  const res = [];\n  for (let i = 1; i <= n; i++) {\n    // TODO: เพิ่ม "FizzBuzz", "Fizz", "Buzz" หรือค่า i\n    res.push(i);\n  }\n  return res;\n}',
+      tests: [
+        { args: [1], expected: [1] },
+        { args: [5], expected: [1, 2, 'Fizz', 4, 'Buzz'] },
+        { args: [15], expected: [1, 2, 'Fizz', 4, 'Buzz', 'Fizz', 7, 8, 'Fizz', 'Buzz', 11, 'Fizz', 13, 14, 'FizzBuzz'] },
+        { args: [0], expected: [] }
+      ]
+    },
+    {
+      id: 'ch_brackets',
+      tier: 'beginner',
+      tierTh: 'ขั้นต้น',
+      xp: 20,
+      titleTh: '4. ตรวจสอบวงเล็บสมดุล',
+      titleEn: 'Valid Parentheses',
+      fnName: 'isValidBrackets',
+      complexity: 'Time: O(n) | Space: O(n)',
+      desc: 'รับสตริง s ที่ประกอบด้วยวงเล็บ () [] {} เท่านั้น จงตรวจสอบว่าลำดับการเปิด-ปิดวงเล็บถูกต้องและสมดุลหรือไม่ คืนค่า true หรือ false',
+      example: 'Input: "({[]})"\nOutput: true\nInput: "([)]"\nOutput: false',
+      hint: 'ใช้ Stack (อาร์เรย์ push/pop): เมื่อเจอวงเล็บเปิดให้ push ลง stack เมื่อเจอวงเล็บปิดให้ pop ตัวบนสุดออกมาตรวจว่าจับคู่กันพอดีหรือไม่ และตอนจบ stack ต้องว่าง',
+      starterCode: 'function isValidBrackets(s) {\n  const stack = [];\n  const pairs = { ")": "(", "]": "[", "}": "{" };\n  for (const ch of s) {\n    // TODO: จัดการวงเล็บเปิดและวงเล็บปิด\n  }\n  return stack.length === 0;\n}',
+      tests: [
+        { args: ['()[]{}'], expected: true },
+        { args: ['({[]})'], expected: true },
+        { args: ['(]'], expected: false },
+        { args: ['([)]'], expected: false },
+        { args: ['((('], expected: false }
+      ]
+    },
+    {
+      id: 'ch_bsearch',
+      tier: 'intermediate',
+      tierTh: 'ขั้นกลาง',
+      xp: 25,
+      titleTh: '5. ค้นหาแบบทวิภาค',
+      titleEn: 'Binary Search',
+      fnName: 'binarySearch',
+      complexity: 'Time: O(log n) | Space: O(1)',
+      desc: 'รับอาร์เรย์จำนวนเต็ม nums ที่เรียงจากน้อยไปมากแล้ว และค่า target จงค้นหาตำแหน่ง index ของ target โดยใช้แนวคิด Binary Search หากไม่พบให้คืนค่า -1',
+      example: 'Input: nums = [-1, 0, 3, 5, 9, 12], target = 9\nOutput: 4',
+      hint: 'กำหนด left = 0, right = nums.length - 1 แล้วหา mid = Math.floor((left + right) / 2) หาก nums[mid] < target ให้ขยับ left = mid + 1 ไม่เช่นนั้นขยับ right = mid - 1',
+      starterCode: 'function binarySearch(nums, target) {\n  let left = 0;\n  let right = nums.length - 1;\n  while (left <= right) {\n    // TODO: คำนวณ mid และปรับขอบเขต left/right\n    break;\n  }\n  return -1;\n}',
+      tests: [
+        { args: [[-1, 0, 3, 5, 9, 12], 9], expected: 4 },
+        { args: [[-1, 0, 3, 5, 9, 12], 2], expected: -1 },
+        { args: [[5], 5], expected: 0 },
+        { args: [[1, 3, 5, 7, 9, 11, 13], 1], expected: 0 },
+        { args: [[1, 3, 5, 7, 9, 11, 13], 13], expected: 6 }
+      ]
+    },
+    {
+      id: 'ch_climb',
+      tier: 'intermediate',
+      tierTh: 'ขั้นกลาง',
+      xp: 25,
+      titleTh: '6. นับวิธีขึ้นบันได (DP)',
+      titleEn: 'Climbing Stairs',
+      fnName: 'climbStairs',
+      complexity: 'Time: O(n) | Space: O(1)',
+      desc: 'บันไดมีทั้งหมด n ขั้น ในแต่ละก้าวคุณขึ้นได้ทีละ 1 ขั้น หรือ 2 ขั้น จงคำนวณว่ามีวิธีขึ้นถึงขั้นบนสุดทั้งหมดกี่วิธีที่แตกต่างกัน (1 <= n <= 45)',
+      example: 'Input: n = 3\nOutput: 3  (1+1+1, 1+2, 2+1)',
+      hint: 'ความสัมพันธ์แบบ Dynamic Programming: ways(n) = ways(n-1) + ways(n-2) โดย ways(1) = 1 และ ways(2) = 2 ใช้ตัวแปร 2 ตัววนลูปแทน recursion เพื่อความเร็ว O(n)',
+      starterCode: 'function climbStairs(n) {\n  if (n <= 2) return n;\n  let prev2 = 1;\n  let prev1 = 2;\n  // TODO: วนลูปตั้งแต่ 3 ถึง n\n  return prev1;\n}',
+      tests: [
+        { args: [1], expected: 1 },
+        { args: [2], expected: 2 },
+        { args: [3], expected: 3 },
+        { args: [5], expected: 8 },
+        { args: [10], expected: 89 }
+      ]
+    },
+    {
+      id: 'ch_maxsub',
+      tier: 'advanced',
+      tierTh: 'ขั้นปลาย',
+      xp: 30,
+      titleTh: '7. ผลรวมอาร์เรย์ย่อยสูงสุด',
+      titleEn: 'Max Subarray (Kadane)',
+      fnName: 'maxSubArray',
+      complexity: 'Time: O(n) | Space: O(1)',
+      desc: 'รับอาร์เรย์จำนวนเต็ม nums (อาจมีค่าลบ) จงหาผลรวมที่มากที่สุดของอาร์เรย์ย่อยที่สมาชิกเรียงติดกันอย่างน้อย 1 ตัว (รับประกัน nums.length >= 1)',
+      example: 'Input: [-2, 1, -3, 4, -1, 2, 1, -5, 4]\nOutput: 6  (จากช่วง [4, -1, 2, 1])',
+      hint: "ใช้อัลกอริทึมของ Kadane: ที่แต่ละตัว x เลือก cur = Math.max(x, cur + x) และอัปเดต best = Math.max(best, cur)",
+      starterCode: 'function maxSubArray(nums) {\n  let cur = nums[0];\n  let best = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    // TODO: อัปเดต cur และ best\n  }\n  return best;\n}',
+      tests: [
+        { args: [[-2, 1, -3, 4, -1, 2, 1, -5, 4]], expected: 6 },
+        { args: [[1]], expected: 1 },
+        { args: [[5, 4, -1, 7, 8]], expected: 23 },
+        { args: [[-5, -2, -8, -1]], expected: -1 }
+      ]
+    },
+    {
+      id: 'ch_anagram',
+      tier: 'advanced',
+      tierTh: 'ขั้นปลาย',
+      xp: 30,
+      titleTh: '8. ตรวจสอบคำสลับอักษร',
+      titleEn: 'Valid Anagram',
+      fnName: 'areAnagrams',
+      complexity: 'Time: O(n) | Space: O(1)',
+      desc: 'รับสตริง a และ b จงตรวจสอบว่าทั้งสองคำเป็น Anagram กันหรือไม่ (มีตัวอักษรชุดเดียวกันและความถี่เท่ากันทุกตัว โดยไม่สนใจช่องว่างและตัวพิมพ์ใหญ่-เล็ก)',
+      example: 'Input: "Dormitory", "Dirty room"\nOutput: true',
+      hint: 'ทำความสะอาดสตริงด้วย .toLowerCase().replace(/\\s+/g, "") หากความยาวไม่เท่ากันคืน false จากนั้นนับความถี่ตัวอักษรของ a (+1) และหักออกด้วย b (-1) ในออบเจกต์หรือ Map',
+      starterCode: 'function areAnagrams(a, b) {\n  const s1 = String(a).toLowerCase().replace(/\\s+/g, "");\n  const s2 = String(b).toLowerCase().replace(/\\s+/g, "");\n  if (s1.length !== s2.length) return false;\n  // TODO: นับความถี่ตัวอักษรและตรวจสอบให้เป็น 0 ทุกตัว\n  return false;\n}',
+      tests: [
+        { args: ['listen', 'silent'], expected: true },
+        { args: ['Dormitory', 'Dirty room'], expected: true },
+        { args: ['rat', 'car'], expected: false },
+        { args: ['aabb', 'ab'], expected: false },
+        { args: ['Astronomer', 'Moon starer'], expected: true }
+      ]
+    }
+  ];
+
+  window.CODING_SNIPPETS = {
+    quicksort: {
+      mode: 'js',
+      title: '⚡ QuickSort & Benchmark',
+      code: [
+        'function quickSort(arr) {',
+        '  if (arr.length <= 1) return arr;',
+        '  const pivot = arr[Math.floor(arr.length / 2)];',
+        '  const left = arr.filter(x => x < pivot);',
+        '  const mid = arr.filter(x => x === pivot);',
+        '  const right = arr.filter(x => x > pivot);',
+        '  return [...quickSort(left), ...mid, ...quickSort(right)];',
+        '}',
+        '',
+        'const data = [42, 17, 9, 88, 23, 5, 61, 17, 34];',
+        'console.log("ก่อนเรียง:", data);',
+        'console.log("หลังเรียง:", quickSort(data));',
+        'console.log("Big-O เฉลี่ย: O(n log n)");'
+      ].join('\n')
+    },
+    bfs: {
+      mode: 'js',
+      title: '🕸️ Graph BFS Shortest Path',
+      code: [
+        'const graph = {',
+        '  A: ["B", "C"],',
+        '  B: ["A", "D", "E"],',
+        '  C: ["A", "F"],',
+        '  D: ["B"],',
+        '  E: ["B", "F"],',
+        '  F: ["C", "E", "G"],',
+        '  G: ["F"]',
+        '};',
+        '',
+        'function bfsShortestPath(start, goal) {',
+        '  const queue = [[start]];',
+        '  const visited = new Set([start]);',
+        '  while (queue.length > 0) {',
+        '    const path = queue.shift();',
+        '    const node = path[path.length - 1];',
+        '    if (node === goal) return path;',
+        '    for (const next of graph[node] || []) {',
+        '      if (!visited.has(next)) {',
+        '        visited.add(next);',
+        '        queue.push([...path, next]);',
+        '      }',
+        '    }',
+        '  }',
+        '  return null;',
+        '}',
+        '',
+        'console.log("เส้นทางสั้นที่สุด A → G:", bfsShortestPath("A", "G").join(" → "));'
+      ].join('\n')
+    },
+    primes: {
+      mode: 'js',
+      title: '🔢 Sieve of Eratosthenes',
+      code: [
+        'function sievePrimes(limit) {',
+        '  const isPrime = Array(limit + 1).fill(true);',
+        '  isPrime[0] = isPrime[1] = false;',
+        '  for (let p = 2; p * p <= limit; p++) {',
+        '    if (isPrime[p]) {',
+        '      for (let m = p * p; m <= limit; m += p) isPrime[m] = false;',
+        '    }',
+        '  }',
+        '  return isPrime.map((v, i) => (v ? i : -1)).filter(x => x > 0);',
+        '}',
+        '',
+        'const primes = sievePrimes(100);',
+        'console.log(`จำนวนเฉพาะ 1–100 มีทั้งหมด ${primes.length} ตัว:`);',
+        'console.log(primes.join(", "));'
+      ].join('\n')
+    },
+    html_card: {
+      mode: 'html',
+      title: '🌐 Cyberpunk Counter Card (HTML/CSS/JS)',
+      code: [
+        '<!DOCTYPE html>',
+        '<html lang="th">',
+        '<head>',
+        '<meta charset="UTF-8">',
+        '<style>',
+        '  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #070913; font-family: system-ui, sans-serif; color: #f8fafc; }',
+        '  .card { padding: 2rem; border-radius: 20px; text-align: center; background: linear-gradient(135deg, #1e1b4b, #0f172a); border: 1px solid rgba(56,189,248,0.45); box-shadow: 0 20px 50px rgba(0,0,0,0.6); width: 290px; }',
+        '  h2 { margin: 0 0 0.5rem; font-size: 1.15rem; color: #38bdf8; letter-spacing: 0.04em; }',
+        '  #count { font-size: 3.5rem; font-weight: 900; margin: 0.5rem 0 1.25rem; background: linear-gradient(90deg,#38bdf8,#c084fc); -webkit-background-clip: text; color: transparent; }',
+        '  .row { display: flex; gap: 0.6rem; justify-content: center; }',
+        '  button { padding: 0.55rem 1.1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: #6366f1; color: #fff; font-weight: 700; cursor: pointer; font-size: 1rem; }',
+        '  button.ghost { background: rgba(255,255,255,0.08); }',
+        '  button:active { transform: scale(0.95); }',
+        '</style>',
+        '</head>',
+        '<body>',
+        '  <div class="card">',
+        '    <h2>OMNIVERSE LIVE UI</h2>',
+        '    <div id="count">0</div>',
+        '    <div class="row">',
+        '      <button class="ghost" onclick="chg(-1)">−</button>',
+        '      <button class="ghost" onclick="set(0)">Reset</button>',
+        '      <button onclick="chg(1)">+</button>',
+        '    </div>',
+        '  </div>',
+        '  <script>',
+        '    let n = 0;',
+        '    const el = document.getElementById("count");',
+        '    function chg(d) { n += d; el.textContent = n; }',
+        '    function set(v) { n = v; el.textContent = n; }',
+        '  </script>',
+        '</body>',
+        '</html>'
+      ].join('\n')
+    }
+  };
+})();

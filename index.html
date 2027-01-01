@@ -3056,6 +3056,323 @@
       box-shadow: 0 0 25px rgba(34, 197, 94, 0.7);
     }
 
+    /* Interactive Periodic Table 118 (Scroll-fast, zero backdrop-filter) */
+    .ptable-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .ptable-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    .ptable-cat-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      color: #cbd5e1;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .ptable-cat-btn:hover { transform: translateY(-1px); color: #fff; }
+    .ptable-cat-btn.active {
+      color: #fff;
+      border-color: var(--cat-color, #38bdf8);
+      background: rgba(56, 189, 248, 0.2);
+    }
+    .ptable-grid-wrap {
+      overflow-x: auto;
+      padding: 0.5rem 0.25rem 0.85rem;
+      background: #080c16;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(46px, 1fr));
+      grid-auto-rows: 52px;
+      gap: 4px;
+      min-width: 900px;
+      padding: 4px;
+    }
+    .ptable-cell {
+      position: relative;
+      border-radius: 7px;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border: 1px solid var(--el-border, rgba(255,255,255,0.16));
+      background: var(--el-bg, rgba(15,23,42,0.88));
+      color: #f8fafc;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .ptable-cell:hover {
+      transform: scale(1.1);
+      z-index: 5;
+      border-color: #fff;
+    }
+    .ptable-cell.selected {
+      transform: scale(1.08);
+      z-index: 6;
+      border: 2px solid #fff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+    }
+    .ptable-cell.dimmed { opacity: 0.2; }
+    .ptable-z {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.56rem;
+      color: rgba(255,255,255,0.72);
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+    .ptable-phase-dot {
+      font-weight: 800;
+      font-size: 0.5rem;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .ptable-phase-S { color: #cbd5e1; }
+    .ptable-phase-L { color: #38bdf8; }
+    .ptable-phase-G { color: #fbbf24; }
+    .ptable-phase-U { color: #64748b; }
+    .ptable-sym {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .ptable-mass {
+      font-size: 0.54rem;
+      color: rgba(255,255,255,0.68);
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+    .ptable-series-label {
+      grid-column: 1 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      font-size: 0.68rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .ptable-series-gap {
+      grid-row: 8;
+      grid-column: 1 / 19;
+      height: 14px;
+    }
+    .ptable-inspector {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .ptable-inspector { grid-template-columns: 1fr; text-align: center; }
+      .ptable-big-tile { margin: 0 auto; }
+    }
+    .ptable-big-tile {
+      width: 110px;
+      height: 118px;
+      border-radius: 14px;
+      border: 2px solid var(--el-border, #38bdf8);
+      background: var(--el-bg, rgba(14,165,233,0.18));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 0.5rem;
+    }
+
+    /* Coding Playground & Algorithm Challenges Arena (Scroll-fast, zero backdrop-filter) */
+    .coding-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-bottom: 3rem;
+    }
+    .coding-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .coding-mode-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .coding-mode-btn {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #cbd5e1;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .coding-mode-btn:hover { transform: translateY(-1px); color: #fff; }
+    .coding-mode-btn.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(6, 182, 212, 0.25));
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .coding-challenge-strip {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.25rem 0.1rem 0.75rem;
+      margin-bottom: 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .coding-ch-pill {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0.55rem 0.85rem;
+      min-width: 175px;
+      text-align: left;
+      cursor: pointer;
+      color: #e2e8f0;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .coding-ch-pill:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.5); }
+    .coding-ch-pill.active {
+      border-color: #38bdf8;
+      background: rgba(30, 41, 59, 0.95);
+    }
+    .coding-ch-pill.solved {
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+    .coding-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 960px) {
+      .coding-grid {
+        grid-template-columns: 400px 1fr;
+        align-items: start;
+      }
+    }
+    .coding-panel {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+    .coding-editor-shell {
+      background: #070a13;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .coding-editor-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .coding-textarea {
+      width: 100%;
+      min-height: 290px;
+      background: #070a13;
+      color: #e2e8f0;
+      border: none;
+      outline: none;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      resize: vertical;
+      tab-size: 2;
+    }
+    .coding-console {
+      margin-top: 1rem;
+      background: #050810;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      max-height: 320px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+    .coding-test-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      border: 1px solid transparent;
+    }
+    .coding-test-row.pass {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+    .coding-test-row.fail {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .coding-preview-frame {
+      width: 100%;
+      height: 340px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: #070913;
+      margin-top: 1rem;
+    }
+    .algo-complexity-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.76rem;
+    }
+    .algo-badge {
+      padding: 0.22rem 0.6rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
   
     /* ============================================================ */
     /* FLASHCARDS & SPACED REPETITION (SRS) STYLES                  */
@@ -4777,18 +5094,39 @@
           </div>
         </div>
 
-        <!-- 2. Practice (ฝึกฝน / แล็บ) -->
+        <!-- 2. Practice (ฝึกฝน / แล็บ / โค้ดดิ้ง) -->
         <div class="thm-nav-dropdown" id="thm-dropdown-practice">
-          <button class="thm-nav-tab" onclick="app.toggleNavDropdown('thm-dropdown-practice', event)" title="ห้องแล็บและเครื่องคิดเลขอินเทอร์แอคทีฟ">
+          <button class="thm-nav-tab" onclick="app.toggleNavDropdown('thm-dropdown-practice', event)" title="สนามโค้ดดิ้ง ห้องแล็บจำลอง และติวเตอร์ AI">
             <span>ฝึกฝน (Practice)</span>
             <svg class="thm-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="thm-dropdown-panel">
+            <div class="thm-dropdown-item" data-route="#/coding" onclick="app.navigate('#/coding'); app.closeAllNavDropdowns();">
+              <div class="thm-item-icon">💻</div>
+              <div class="thm-item-content">
+                <div class="thm-item-title">สนามฝึกเขียนโค้ด & อัลกอริทึม (Coding)</div>
+                <div class="thm-item-desc">เขียนรัน JS/HTML สด พร้อมโจทย์ 8 ข้อตรวจ Test Cases รับ EXP</div>
+              </div>
+            </div>
+            <div class="thm-dropdown-item" data-route="#/lab?tool=algo" onclick="app.navigate('#/lab?tool=algo'); app.closeAllNavDropdowns();">
+              <div class="thm-item-icon">📊</div>
+              <div class="thm-item-content">
+                <div class="thm-item-title">จำลองภาพอัลกอริทึม (Algo Visualizer)</div>
+                <div class="thm-item-desc">ดูการทำงาน Sorting & Searching ทีละขั้นพร้อม Big-O</div>
+              </div>
+            </div>
+            <div class="thm-dropdown-item" data-route="#/lab?tool=periodic" onclick="app.navigate('#/lab?tool=periodic'); app.closeAllNavDropdowns();">
+              <div class="thm-item-icon">⚛️</div>
+              <div class="thm-item-content">
+                <div class="thm-item-title">ตารางธาตุอินเทอร์แอคทีฟ 118 ธาตุ</div>
+                <div class="thm-item-desc">กรองหมู่ธาตุ ปรับอุณหภูมิเปลี่ยนสถานะ S/L/G และข้อมูลครบ</div>
+              </div>
+            </div>
             <div class="thm-dropdown-item" data-route="#/lab" onclick="app.navigate('#/lab'); app.closeAllNavDropdowns();">
               <div class="thm-item-icon">🔬</div>
               <div class="thm-item-content">
-                <div class="thm-item-title">ห้องแล็บจำลอง (OmniLab)</div>
-                <div class="thm-item-desc">ซิมูเลเตอร์ฟิสิกส์ คณิต เคมี และกราฟอินเทอร์แอคทีฟ</div>
+                <div class="thm-item-title">ห้องแล็บจำลองรวม 8 เครื่องมือ (OmniLab)</div>
+                <div class="thm-item-desc">กราฟคณิต โพรเจกไทล์ คลื่น ลอจิกเกต เคมี ดอกเบี้ยทบต้น</div>
               </div>
             </div>
             <div class="thm-dropdown-item" onclick="omniAI.open(); app.closeAllNavDropdowns();">
@@ -4892,7 +5230,8 @@
     <!-- Mobile Bottom Navigation -->
     <nav class="mobile-bottom-nav">
       <div class="mobile-nav-item active" data-route="#/" onclick="app.navigate('#/')"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg></span><span>คลังวิชา</span></div>
-            <div class="mobile-nav-item" data-route="#/leaderboard" onclick="app.navigate('#/leaderboard')"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>อันดับ</span></div>
+      <div class="mobile-nav-item" data-route="#/coding" onclick="app.navigate('#/coding')"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>ฝึกฝน</span></div>
+      <div class="mobile-nav-item" data-route="#/leaderboard" onclick="app.navigate('#/leaderboard')"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>อันดับ</span></div>
       <div class="mobile-nav-item" data-route="#/tickets" onclick="app.navigate('#/tickets')"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>ช่วยเหลือ</span></div>
       <div class="mobile-nav-item" id="mob-admin-item" style="display: none;" data-route="#/admin" onclick="app.navigate('#/admin')"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>หลังบ้าน</span></div>
       <div class="mobile-nav-item" data-route="#/profile" onclick="if(auth.currentUser){app.navigate('#/profile')}else{app.openModal('modal-register')}"><span class="nav-svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span id="mob-profile-label">ตัวละคร</span></div>
@@ -5237,6 +5576,7 @@
   <script src="data/disciplines.js"></script>
   <script src="data/knowledge-tree.js"></script>
   <script src="data/lessons.js"></script>
+  <script src="data/practice-data.js"></script>
 
   <script>
     // 0. Safe Storage & Global Error Boundary (available before all modules initialize)
@@ -6056,6 +6396,15 @@
           inB: 0
         };
 
+        // Merge all 118 IUPAC elements into Molar Mass table if available
+        if (typeof window !== 'undefined' && Array.isArray(window.PERIODIC_ELEMENTS)) {
+          window.PERIODIC_ELEMENTS.forEach(el => {
+            if (el && el.sym && typeof el.mass === 'number') {
+              this.periodicTable[el.sym] = el.mass;
+            }
+          });
+        }
+
         // Grapher state
         this.graph = {
           func: 'sin',
@@ -6064,15 +6413,59 @@
           c: 0,
           cursorX: 0
         };
+
+        // Algorithm Visualizer state
+        this.algo = {
+          type: 'quick',
+          size: 28,
+          speed: 5,
+          array: [],
+          steps: [],
+          stepIdx: 0,
+          running: false,
+          timerId: null,
+          comparisons: 0,
+          swaps: 0,
+          activeIndices: [],
+          pivotIndex: -1,
+          sortedSet: new Set(),
+          eliminatedSet: new Set(),
+          foundIndex: -1,
+          searchTarget: null
+        };
+
+        // Periodic Table 118 state
+        this.ptable = {
+          selectedZ: 26,
+          category: 'all',
+          search: '',
+          tempK: 298
+        };
       }
 
-      switchTab(tabId) {
+      stopAll() {
         if (this.animFrameId) {
           cancelAnimationFrame(this.animFrameId);
           this.animFrameId = null;
         }
+        if (this.algo && this.algo.timerId) {
+          clearTimeout(this.algo.timerId);
+          this.algo.timerId = null;
+        }
+        if (this.algo) this.algo.running = false;
+      }
+
+      switchTab(tabId) {
+        this.stopAll();
         this.activeTab = tabId;
-        app.renderLab(`#/lab?tool=${tabId}`);
+        const targetHash = `#/lab?tool=${tabId}`;
+        if (typeof history !== 'undefined' && history.replaceState) {
+          history.replaceState(null, '', targetHash);
+        }
+        if (window.app && typeof window.app.syncActiveNavHighlight === 'function') {
+          window.app.syncActiveNavHighlight(targetHash);
+        }
+        app.renderLab(targetHash);
       }
 
       // ----------------------------------------------------------
@@ -6934,10 +7327,1036 @@
           }
         });
       }
+
+      // ----------------------------------------------------------
+      // 7. Algorithm Visualizer (Sorting & Searching)
+      // ----------------------------------------------------------
+      getAlgoMeta(type) {
+        const meta = {
+          bubble: { name: 'Bubble Sort', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', desc: 'สลับคู่สมาชิกที่อยู่ติดกันหากเรียงผิดลำดับ ค่าที่มากที่สุดจะลอยไปท้ายอาร์เรย์ในแต่ละรอบ' },
+          selection: { name: 'Selection Sort', best: 'O(n²)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', desc: 'ค้นหาค่าน้อยที่สุดในช่วงที่ยังไม่เรียงแล้วนำมาสลับวางไว้ด้านหน้าสุดทีละตำแหน่ง' },
+          insertion: { name: 'Insertion Sort', best: 'O(n)', avg: 'O(n²)', worst: 'O(n²)', space: 'O(1)', desc: 'แทรกสมาชิกลงในตำแหน่งที่ถูกต้องของส่วนหน้า ที่เรียงลำดับไว้แล้ว เหมือนการจัดไพ่ในมือ' },
+          merge: { name: 'Merge Sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n log n)', space: 'O(n)', desc: 'Divide & Conquer: แบ่งอาร์เรย์ออกเป็นสองส่วนจนเหลือ 1 ตัว แล้วผสานกลับแบบเรียงลำดับ' },
+          quick: { name: 'Quick Sort', best: 'O(n log n)', avg: 'O(n log n)', worst: 'O(n²)', space: 'O(log n)', desc: 'เลือกจุดหมุน (Pivot) แล้วแบ่งค่าน้อยไว้ซ้าย ค่ามากไว้ขวา ก่อนเรียงซ้ำแบบ Recursive' },
+          linear: { name: 'Linear Search', best: 'O(1)', avg: 'O(n)', worst: 'O(n)', space: 'O(1)', desc: 'ไล่ตรวจสอบสมาชิกทีละตัวจากซ้ายไปขวาจนพบค่าเป้าหมาย (ใช้ได้แม้ข้อมูลยังไม่เรียง)' },
+          binary: { name: 'Binary Search', best: 'O(1)', avg: 'O(log n)', worst: 'O(log n)', space: 'O(1)', desc: 'เรียงข้อมูลก่อน แล้วตัดช่วงค้นหาลงครึ่งหนึ่งทุกรอบจนพบค่าเป้าหมายอย่างรวดเร็ว' }
+        };
+        return meta[type] || meta.quick;
+      }
+
+      initAlgo() {
+        if (!this.algo.array || this.algo.array.length !== this.algo.size) {
+          this.shuffleAlgoArray(false);
+        } else {
+          this.generateAlgoSteps();
+          this.updateAlgoMetaUI();
+          this.drawAlgoCanvas();
+        }
+      }
+
+      setAlgoType(type) {
+        this.stopAll();
+        this.algo.type = type;
+        document.querySelectorAll('.algo-type-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-algo') === type);
+        });
+        this.shuffleAlgoArray(false);
+      }
+
+      updateAlgoParams() {
+        const sIn = document.getElementById('algo-slider-size');
+        const spIn = document.getElementById('algo-slider-speed');
+        const newSize = sIn ? parseInt(sIn.value, 10) : this.algo.size;
+        const newSpeed = spIn ? parseInt(spIn.value, 10) : this.algo.speed;
+        const sizeChanged = newSize !== this.algo.size;
+        this.algo.size = newSize;
+        this.algo.speed = newSpeed;
+        const valSize = document.getElementById('val-algo-size');
+        const valSpeed = document.getElementById('val-algo-speed');
+        if (valSize) valSize.textContent = newSize + ' ช่อง';
+        if (valSpeed) valSpeed.textContent = 'ระดับ ' + newSpeed + '/10';
+        if (sizeChanged) this.shuffleAlgoArray(false);
+      }
+
+      shuffleAlgoArray(reverse = false) {
+        this.stopAll();
+        const n = this.algo.size;
+        const arr = [];
+        for (let i = 0; i < n; i++) {
+          arr.push(Math.floor(Math.random() * 90) + 10);
+        }
+        if (reverse) {
+          arr.sort((a, b) => b - a);
+        } else if (this.algo.type === 'binary') {
+          arr.sort((a, b) => a - b);
+        }
+        this.algo.array = arr;
+        this.algo.baseArray = arr.slice();
+        this.algo.searchTarget = (this.algo.type === 'linear' || this.algo.type === 'binary')
+          ? (Math.random() < 0.8 ? arr[Math.floor(Math.random() * arr.length)] : 99)
+          : null;
+        this.generateAlgoSteps();
+        this.updateAlgoMetaUI();
+        this.updateAlgoPlayBtn();
+        this.drawAlgoCanvas();
+      }
+
+      resetAlgoRun() {
+        this.stopAll();
+        this.generateAlgoSteps();
+        this.updateAlgoMetricsUI();
+        this.updateAlgoPlayBtn();
+        this.drawAlgoCanvas();
+      }
+
+      generateAlgoSteps() {
+        const arr = this.algo.baseArray ? this.algo.baseArray.slice() : this.algo.array.slice();
+        this.algo.array = arr.slice();
+        const steps = [];
+        const n = arr.length;
+        const push = (step) => { if (steps.length < 10000) steps.push(step); };
+
+        const swap = (i, j) => {
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+          push({ type: 'swap', indices: [i, j] });
+        };
+
+        switch (this.algo.type) {
+          case 'bubble':
+            for (let i = 0; i < n - 1; i++) {
+              for (let j = 0; j < n - i - 1; j++) {
+                push({ type: 'compare', indices: [j, j + 1] });
+                if (arr[j] > arr[j + 1]) swap(j, j + 1);
+              }
+              push({ type: 'sorted', indices: [n - 1 - i] });
+            }
+            push({ type: 'sorted', indices: [0] });
+            push({ type: 'done', indices: [] });
+            break;
+
+          case 'selection':
+            for (let i = 0; i < n - 1; i++) {
+              let minIdx = i;
+              push({ type: 'pivot', indices: [minIdx] });
+              for (let j = i + 1; j < n; j++) {
+                push({ type: 'compare', indices: [minIdx, j] });
+                if (arr[j] < arr[minIdx]) {
+                  minIdx = j;
+                  push({ type: 'pivot', indices: [minIdx] });
+                }
+              }
+              if (minIdx !== i) swap(i, minIdx);
+              push({ type: 'sorted', indices: [i] });
+            }
+            push({ type: 'sorted', indices: [n - 1] });
+            push({ type: 'done', indices: [] });
+            break;
+
+          case 'insertion':
+            push({ type: 'sorted', indices: [0] });
+            for (let i = 1; i < n; i++) {
+              const key = arr[i];
+              let j = i - 1;
+              push({ type: 'pivot', indices: [i] });
+              while (j >= 0) {
+                push({ type: 'compare', indices: [j, j + 1] });
+                if (arr[j] > key) {
+                  arr[j + 1] = arr[j];
+                  push({ type: 'set', indices: [j + 1], value: arr[j] });
+                  j--;
+                } else break;
+              }
+              arr[j + 1] = key;
+              push({ type: 'set', indices: [j + 1], value: key });
+              push({ type: 'sorted', indices: [i] });
+            }
+            push({ type: 'done', indices: [] });
+            break;
+
+          case 'merge': {
+            const mergeSort = (l, r) => {
+              if (l >= r) return;
+              const m = Math.floor((l + r) / 2);
+              mergeSort(l, m);
+              mergeSort(m + 1, r);
+              const left = arr.slice(l, m + 1);
+              const right = arr.slice(m + 1, r + 1);
+              let i = 0, j = 0, k = l;
+              while (i < left.length && j < right.length) {
+                push({ type: 'compare', indices: [l + i, m + 1 + j] });
+                if (left[i] <= right[j]) {
+                  arr[k] = left[i++];
+                } else {
+                  arr[k] = right[j++];
+                }
+                push({ type: 'set', indices: [k], value: arr[k] });
+                k++;
+              }
+              while (i < left.length) { arr[k] = left[i++]; push({ type: 'set', indices: [k], value: arr[k] }); k++; }
+              while (j < right.length) { arr[k] = right[j++]; push({ type: 'set', indices: [k], value: arr[k] }); k++; }
+            };
+            mergeSort(0, n - 1);
+            for (let i = 0; i < n; i++) push({ type: 'sorted', indices: [i] });
+            push({ type: 'done', indices: [] });
+            break;
+          }
+
+          case 'quick': {
+            const partition = (lo, hi) => {
+              const pivot = arr[hi];
+              push({ type: 'pivot', indices: [hi] });
+              let i = lo;
+              for (let j = lo; j < hi; j++) {
+                push({ type: 'compare', indices: [j, hi] });
+                if (arr[j] < pivot) {
+                  if (i !== j) swap(i, j);
+                  i++;
+                }
+              }
+              if (i !== hi) swap(i, hi);
+              push({ type: 'sorted', indices: [i] });
+              return i;
+            };
+            const qs = (lo, hi) => {
+              if (lo >= hi) {
+                if (lo === hi) push({ type: 'sorted', indices: [lo] });
+                return;
+              }
+              const p = partition(lo, hi);
+              qs(lo, p - 1);
+              qs(p + 1, hi);
+            };
+            qs(0, n - 1);
+            push({ type: 'done', indices: [] });
+            break;
+          }
+
+          case 'linear': {
+            const target = this.algo.searchTarget;
+            let found = false;
+            for (let i = 0; i < n; i++) {
+              push({ type: 'compare', indices: [i] });
+              if (arr[i] === target) {
+                push({ type: 'found', indices: [i] });
+                found = true;
+                break;
+              }
+            }
+            if (!found) push({ type: 'not_found', indices: [] });
+            break;
+          }
+
+          case 'binary': {
+            const target = this.algo.searchTarget;
+            let lo = 0, hi = n - 1, found = false;
+            while (lo <= hi) {
+              const mid = Math.floor((lo + hi) / 2);
+              push({ type: 'pivot', indices: [lo, hi] });
+              push({ type: 'compare', indices: [mid] });
+              if (arr[mid] === target) {
+                push({ type: 'found', indices: [mid] });
+                found = true;
+                break;
+              } else if (arr[mid] < target) {
+                for (let k = lo; k <= mid; k++) push({ type: 'eliminated', indices: [k] });
+                lo = mid + 1;
+              } else {
+                for (let k = mid; k <= hi; k++) push({ type: 'eliminated', indices: [k] });
+                hi = mid - 1;
+              }
+            }
+            if (!found) push({ type: 'not_found', indices: [] });
+            break;
+          }
+        }
+
+        this.algo.steps = steps;
+        this.algo.stepIdx = 0;
+        this.algo.comparisons = 0;
+        this.algo.swaps = 0;
+        this.algo.activeIndices = [];
+        this.algo.pivotIndex = -1;
+        this.algo.sortedSet = new Set();
+        this.algo.eliminatedSet = new Set();
+        this.algo.foundIndex = -1;
+      }
+
+      applyAlgoStep(step) {
+        if (!step) return;
+        this.algo.activeIndices = [];
+        if (step.type === 'compare') {
+          this.algo.comparisons++;
+          this.algo.activeIndices = step.indices;
+        } else if (step.type === 'swap') {
+          this.algo.swaps++;
+          const [i, j] = step.indices;
+          const tmp = this.algo.array[i];
+          this.algo.array[i] = this.algo.array[j];
+          this.algo.array[j] = tmp;
+          this.algo.activeIndices = [i, j];
+        } else if (step.type === 'set') {
+          this.algo.swaps++;
+          const idx = step.indices[0];
+          this.algo.array[idx] = step.value;
+          this.algo.activeIndices = [idx];
+        } else if (step.type === 'pivot') {
+          this.algo.pivotIndex = step.indices[0];
+          this.algo.activeIndices = step.indices;
+        } else if (step.type === 'sorted') {
+          step.indices.forEach(i => this.algo.sortedSet.add(i));
+        } else if (step.type === 'eliminated') {
+          if (!this.algo.eliminatedSet) this.algo.eliminatedSet = new Set();
+          step.indices.forEach(i => this.algo.eliminatedSet.add(i));
+        } else if (step.type === 'done') {
+          this.algo.activeIndices = [];
+          this.algo.pivotIndex = -1;
+          for (let i = 0; i < this.algo.array.length; i++) this.algo.sortedSet.add(i);
+        } else if (step.type === 'found') {
+          this.algo.pivotIndex = -1;
+          this.algo.foundIndex = step.indices[0];
+          this.algo.activeIndices = step.indices;
+        } else if (step.type === 'not_found') {
+          this.algo.pivotIndex = -1;
+          this.algo.foundIndex = -2;
+        }
+      }
+
+      toggleAlgoPlay() {
+        if (this.algo.running) {
+          this.stopAll();
+          this.updateAlgoPlayBtn();
+          return;
+        }
+        if (this.algo.stepIdx >= this.algo.steps.length) {
+          this.generateAlgoSteps();
+        }
+        this.algo.running = true;
+        this.updateAlgoPlayBtn();
+        const tick = () => {
+          if (!this.algo.running) return;
+          const sp = this.algo.speed;
+          const batch = sp >= 9 ? 5 : (sp >= 7 ? 2 : 1);
+          const delay = sp >= 9 ? 8 : Math.max(12, 220 - sp * 22);
+          for (let b = 0; b < batch && this.algo.stepIdx < this.algo.steps.length; b++) {
+            this.applyAlgoStep(this.algo.steps[this.algo.stepIdx++]);
+          }
+          this.updateAlgoMetricsUI();
+          this.drawAlgoCanvas();
+          if (this.algo.stepIdx >= this.algo.steps.length) {
+            this.algo.running = false;
+            this.algo.timerId = null;
+            this.updateAlgoPlayBtn();
+            if (window.soundEngine && typeof window.soundEngine.playSuccess === 'function') window.soundEngine.playSuccess();
+            return;
+          }
+          this.algo.timerId = setTimeout(tick, delay);
+        };
+        tick();
+      }
+
+      stepAlgoOnce() {
+        this.stopAll();
+        if (this.algo.stepIdx >= this.algo.steps.length) this.generateAlgoSteps();
+        if (this.algo.stepIdx < this.algo.steps.length) {
+          this.applyAlgoStep(this.algo.steps[this.algo.stepIdx++]);
+          this.updateAlgoMetricsUI();
+          this.drawAlgoCanvas();
+        }
+        this.updateAlgoPlayBtn();
+      }
+
+      updateAlgoPlayBtn() {
+        const btn = document.getElementById('btn-algo-play');
+        if (btn) btn.textContent = this.algo.running ? '⏸ หยุดชั่วคราว' : (this.algo.stepIdx >= this.algo.steps.length ? '↻ เล่นซ้ำ' : '▶ เริ่มจำลอง');
+      }
+
+      updateAlgoMetaUI() {
+        const m = this.getAlgoMeta(this.algo.type);
+        const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        set('algo-title-text', m.name);
+        set('algo-desc-text', m.desc);
+        set('algo-best', 'Best: ' + m.best);
+        set('algo-avg', 'Avg: ' + m.avg);
+        set('algo-worst', 'Worst: ' + m.worst);
+        set('algo-space', 'Space: ' + m.space);
+        const targetWrap = document.getElementById('algo-target-badge');
+        if (targetWrap) {
+          if (this.algo.searchTarget !== null) {
+            targetWrap.style.display = 'inline-block';
+            targetWrap.textContent = 'เป้าหมายค้นหา: ' + this.algo.searchTarget;
+          } else {
+            targetWrap.style.display = 'none';
+          }
+        }
+        this.updateAlgoMetricsUI();
+      }
+
+      updateAlgoMetricsUI() {
+        const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        set('metric-algo-comp', String(this.algo.comparisons));
+        set('metric-algo-swap', String(this.algo.swaps));
+        set('metric-algo-step', this.algo.stepIdx + ' / ' + this.algo.steps.length);
+        let status = this.algo.running ? 'กำลังทำงาน...' : 'พร้อม';
+        if (this.algo.foundIndex >= 0) status = 'พบที่ [' + this.algo.foundIndex + ']';
+        else if (this.algo.foundIndex === -2) status = 'ไม่พบค่าเป้าหมาย';
+        else if (this.algo.stepIdx >= this.algo.steps.length && this.algo.steps.length > 0) status = 'เสร็จสมบูรณ์';
+        set('metric-algo-status', status);
+      }
+
+      drawAlgoCanvas() {
+        const canvas = document.getElementById('canvas-algo-vis');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = (canvas.width = (canvas.parentElement ? canvas.parentElement.clientWidth : 0) || 640);
+        const h = (canvas.height = 360);
+        ctx.clearRect(0, 0, w, h);
+
+        const arr = this.algo.array || [];
+        if (arr.length === 0) return;
+        const maxVal = Math.max(...arr, 100);
+        const padX = 16;
+        const padTop = 26;
+        const padBot = 16;
+        const gap = arr.length > 40 ? 1 : 2;
+        const barW = Math.max(2, ((w - padX * 2) - gap * (arr.length - 1)) / arr.length);
+
+        for (let i = 0; i < arr.length; i++) {
+          const val = arr[i];
+          const barH = Math.max(4, (val / maxVal) * (h - padTop - padBot));
+          const x = padX + i * (barW + gap);
+          const y = h - padBot - barH;
+
+          let color = '#38bdf8';
+          if (i === this.algo.foundIndex) color = '#4ade80';
+          else if (this.algo.activeIndices.includes(i)) color = '#f43f5e';
+          else if (this.algo.sortedSet.has(i)) color = '#22c55e';
+          else if (i === this.algo.pivotIndex) color = '#fbbf24';
+          else if (this.algo.eliminatedSet && this.algo.eliminatedSet.has(i)) color = 'rgba(100, 116, 139, 0.32)';
+
+          ctx.fillStyle = color;
+          ctx.fillRect(x, y, barW, barH);
+
+          if (arr.length <= 24) {
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 10px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(String(val), x + barW / 2, y - 5);
+          }
+        }
+      }
+
+      // ----------------------------------------------------------
+      // 8. Interactive Periodic Table (All 118 Elements)
+      // ----------------------------------------------------------
+      getPeriodicPalette(cat) {
+        const map = {
+          alkali: { bg: 'rgba(244, 63, 94, 0.22)', border: 'rgba(244, 63, 94, 0.65)', color: '#fda4af' },
+          alkaline: { bg: 'rgba(251, 146, 60, 0.22)', border: 'rgba(251, 146, 60, 0.65)', color: '#fdba74' },
+          transition: { bg: 'rgba(234, 179, 8, 0.16)', border: 'rgba(234, 179, 8, 0.52)', color: '#fde047' },
+          'post-transition': { bg: 'rgba(45, 212, 191, 0.18)', border: 'rgba(45, 212, 191, 0.58)', color: '#5eead4' },
+          metalloid: { bg: 'rgba(74, 222, 128, 0.18)', border: 'rgba(74, 222, 128, 0.58)', color: '#86efac' },
+          nonmetal: { bg: 'rgba(56, 189, 248, 0.2)', border: 'rgba(56, 189, 248, 0.6)', color: '#7dd3fc' },
+          halogen: { bg: 'rgba(129, 140, 248, 0.22)', border: 'rgba(129, 140, 248, 0.65)', color: '#a5b4fc' },
+          noble: { bg: 'rgba(192, 132, 252, 0.22)', border: 'rgba(192, 132, 252, 0.65)', color: '#d8b4fe' },
+          lanthanide: { bg: 'rgba(244, 114, 182, 0.18)', border: 'rgba(244, 114, 182, 0.58)', color: '#f9a8d4' },
+          actinide: { bg: 'rgba(167, 139, 250, 0.2)', border: 'rgba(167, 139, 250, 0.6)', color: '#c4b5fd' }
+        };
+        return map[cat] || map.nonmetal;
+      }
+
+      getElementPhase(el, tempK) {
+        if (el.mp === null && el.bp === null) return { code: '?', label: 'ไม่ระบุแน่ชัด', cls: 'U' };
+        if (el.mp === null && el.bp !== null) {
+          return tempK < el.bp
+            ? { code: 'L', label: 'ของเหลว (Liquid)', cls: 'L' }
+            : { code: 'G', label: 'ก๊าซ (Gas)', cls: 'G' };
+        }
+        if (el.mp !== null && el.bp !== null && el.mp >= el.bp) {
+          return tempK < el.bp
+            ? { code: 'S', label: 'ของแข็ง (Solid)', cls: 'S' }
+            : { code: 'G', label: 'ก๊าซ - ระเหิด (Gas)', cls: 'G' };
+        }
+        if (tempK < el.mp) return { code: 'S', label: 'ของแข็ง (Solid)', cls: 'S' };
+        if (el.bp === null) return { code: '?', label: 'ไม่ระบุจุดเดือดแน่ชัด', cls: 'U' };
+        if (tempK < el.bp) return { code: 'L', label: 'ของเหลว (Liquid)', cls: 'L' };
+        return { code: 'G', label: 'ก๊าซ (Gas)', cls: 'G' };
+      }
+
+      initPeriodic() {
+        this.renderPeriodicGrid();
+        this.renderPeriodicInspector();
+      }
+
+      filterPeriodicCategory(cat) {
+        this.ptable.category = cat;
+        document.querySelectorAll('.ptable-cat-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-cat') === cat);
+        });
+        this.renderPeriodicGrid();
+      }
+
+      searchPeriodic(q) {
+        const clean = String(q || '').trim().toLowerCase();
+        this.ptable.search = clean;
+        if (clean) {
+          const list = (typeof window !== 'undefined' && Array.isArray(window.PERIODIC_ELEMENTS)) ? window.PERIODIC_ELEMENTS : [];
+          const exact = list.find(el =>
+            String(el.z) === clean ||
+            el.sym.toLowerCase() === clean ||
+            el.nameEn.toLowerCase() === clean ||
+            el.nameTh.toLowerCase() === clean
+          );
+          if (exact) {
+            this.ptable.selectedZ = exact.z;
+            this.renderPeriodicInspector();
+          }
+        }
+        this.renderPeriodicGrid();
+      }
+
+      updatePeriodicTemp(kelvin) {
+        this.ptable.tempK = parseInt(kelvin, 10) || 298;
+        const lbl = document.getElementById('val-ptable-temp');
+        if (lbl) lbl.textContent = `${this.ptable.tempK} K (${this.ptable.tempK - 273}°C)`;
+        this.renderPeriodicGrid();
+        this.renderPeriodicInspector();
+      }
+
+      selectPeriodicElement(z) {
+        this.ptable.selectedZ = parseInt(z, 10) || 1;
+        this.renderPeriodicGrid();
+        this.renderPeriodicInspector();
+      }
+
+      renderPeriodicGrid() {
+        const grid = document.getElementById('ptable-grid');
+        if (!grid) return;
+        const list = (typeof window !== 'undefined' && Array.isArray(window.PERIODIC_ELEMENTS)) ? window.PERIODIC_ELEMENTS : [];
+        const q = this.ptable.search;
+        const cat = this.ptable.category;
+        const tempK = this.ptable.tempK;
+
+        const existingCells = grid.querySelectorAll('.ptable-cell[data-z]');
+        if (existingCells.length === list.length && list.length > 0) {
+          const byZ = {};
+          list.forEach(el => { byZ[el.z] = el; });
+          existingCells.forEach(cell => {
+            const z = parseInt(cell.getAttribute('data-z'), 10);
+            const el = byZ[z];
+            if (!el) return;
+            const ph = this.getElementPhase(el, tempK);
+            const matchCat = (cat === 'all' || el.cat === cat);
+            const matchSearch = !q || el.sym.toLowerCase().includes(q) || el.nameEn.toLowerCase().includes(q) || el.nameTh.toLowerCase().includes(q) || String(el.z) === q;
+            cell.classList.toggle('dimmed', !(matchCat && matchSearch));
+            cell.classList.toggle('selected', el.z === this.ptable.selectedZ);
+            const dot = cell.querySelector('.ptable-phase-dot');
+            if (dot) {
+              dot.textContent = ph.code;
+              dot.className = 'ptable-phase-dot ptable-phase-' + ph.cls;
+            }
+          });
+          return;
+        }
+
+        const cellsHtml = list.map(el => {
+          const pal = this.getPeriodicPalette(el.cat);
+          const ph = this.getElementPhase(el, tempK);
+          const matchCat = (cat === 'all' || el.cat === cat);
+          const matchSearch = !q || el.sym.toLowerCase().includes(q) || el.nameEn.toLowerCase().includes(q) || el.nameTh.toLowerCase().includes(q) || String(el.z) === q;
+          const dim = !(matchCat && matchSearch) ? 'dimmed' : '';
+          const sel = el.z === this.ptable.selectedZ ? 'selected' : '';
+          return `<button type="button" data-z="${el.z}" class="ptable-cell ${dim} ${sel}" style="grid-row:${el.row};grid-column:${el.col};--el-bg:${pal.bg};--el-border:${pal.border};" onclick="omniLab.selectPeriodicElement(${el.z})" title="${app.escapeHtml(el.z + ' ' + el.nameEn + ' (' + el.nameTh + ')')}">
+            <span class="ptable-z"><span>${el.z}</span><span class="ptable-phase-dot ptable-phase-${ph.cls}">${ph.code}</span></span>
+            <span class="ptable-sym" style="color:${pal.color};">${el.sym}</span>
+            <span class="ptable-mass">${Number(el.mass).toFixed(el.mass >= 100 ? 0 : 1)}</span>
+          </button>`;
+        }).join('');
+
+        grid.innerHTML = `
+          <div style="grid-row:6;grid-column:3;display:flex;align-items:center;justify-content:center;font-size:0.64rem;color:#f9a8d4;border:1px dashed rgba(244,114,182,0.45);border-radius:7px;background:rgba(244,114,182,0.08);">57–71</div>
+          <div style="grid-row:7;grid-column:3;display:flex;align-items:center;justify-content:center;font-size:0.64rem;color:#c4b5fd;border:1px dashed rgba(167,139,250,0.45);border-radius:7px;background:rgba(167,139,250,0.08);">89–103</div>
+          <div class="ptable-series-gap"></div>
+          <div class="ptable-series-label" style="grid-row:9;">แลนทาไนด์ (57–71) →</div>
+          <div class="ptable-series-label" style="grid-row:10;">แอกทิไนด์ (89–103) →</div>
+          ${cellsHtml}
+        `;
+      }
+
+      renderPeriodicInspector() {
+        const box = document.getElementById('ptable-inspector');
+        if (!box) return;
+        const list = (typeof window !== 'undefined' && Array.isArray(window.PERIODIC_ELEMENTS)) ? window.PERIODIC_ELEMENTS : [];
+        const el = list.find(x => x.z === this.ptable.selectedZ) || list[0];
+        if (!el) return;
+        const pal = this.getPeriodicPalette(el.cat);
+        const cats = (typeof window !== 'undefined' && window.PERIODIC_CATEGORIES) ? window.PERIODIC_CATEGORIES : {};
+        const catLabel = cats[el.cat] ? cats[el.cat].label : el.cat;
+        const ph = this.getElementPhase(el, this.ptable.tempK);
+
+        box.innerHTML = `
+          <div class="ptable-big-tile" style="--el-bg:${pal.bg};--el-border:${pal.border};">
+            <div style="font-size:0.8rem;font-family:var(--font-mono);color:#cbd5e1;">Z = ${el.z}</div>
+            <div style="font-size:2.4rem;font-weight:900;color:${pal.color};line-height:1;">${el.sym}</div>
+            <div style="font-size:0.78rem;color:#e2e8f0;font-weight:600;">${el.mass} u</div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+              <h3 style="font-size:1.35rem;color:#fff;margin:0;">${app.escapeHtml(el.nameTh)} (${app.escapeHtml(el.nameEn)})</h3>
+              <span style="font-size:0.74rem;padding:0.2rem 0.55rem;border-radius:999px;background:${pal.bg};border:1px solid ${pal.border};color:${pal.color};font-weight:700;">${app.escapeHtml(catLabel)}</span>
+              <span style="font-size:0.74rem;padding:0.2rem 0.55rem;border-radius:999px;background:rgba(255,255,255,0.08);color:#e2e8f0;">สถานะที่ ${this.ptable.tempK} K: <strong>${ph.label}</strong></span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0.5rem;margin:0.75rem 0;font-size:0.82rem;">
+              <div style="background:rgba(0,0,0,0.3);padding:0.45rem 0.65rem;border-radius:8px;"><span style="color:#94a3b8;">อิเล็กตรอน:</span> <code style="color:#7dd3fc;">${app.escapeHtml(el.config)}</code></div>
+              <div style="background:rgba(0,0,0,0.3);padding:0.45rem 0.65rem;border-radius:8px;"><span style="color:#94a3b8;">จุดหลอมเหลว:</span> <strong>${el.mp !== null ? el.mp + ' K (' + (el.mp - 273) + '°C)' : 'N/A'}</strong></div>
+              <div style="background:rgba(0,0,0,0.3);padding:0.45rem 0.65rem;border-radius:8px;"><span style="color:#94a3b8;">จุดเดือด:</span> <strong>${el.bp !== null ? el.bp + ' K (' + (el.bp - 273) + '°C)' : 'N/A'}</strong></div>
+              <div style="background:rgba(0,0,0,0.3);padding:0.45rem 0.65rem;border-radius:8px;"><span style="color:#94a3b8;">EN (Pauling):</span> <strong>${el.en !== null ? el.en : 'N/A'}</strong></div>
+            </div>
+            <div style="font-size:0.86rem;color:#cbd5e1;margin-bottom:0.8rem;">💡 <strong>การประยุกต์ใช้จริง:</strong> ${app.escapeHtml(el.use)}</div>
+            <button class="btn btn-primary" style="padding:0.45rem 0.95rem;font-size:0.82rem;" onclick="omniLab.sendElementToChemistry('${el.sym}')">🧪 ส่งธาตุ ${el.sym} ไปคำนวณมวลโมเลกุล</button>
+          </div>
+        `;
+      }
+
+      sendElementToChemistry(sym) {
+        this.switchTab('chemistry');
+        setTimeout(() => {
+          const inp = document.getElementById('chem-formula-input');
+          if (inp) {
+            inp.value = sym;
+            this.calcMolarMass();
+          }
+        }, 90);
+      }
     }
 
     const omniLab = new OmniLabEngine();
     window.omniLab = omniLab;
+
+    // ============================================================
+    // OMNICODING ENGINE: ISOLATED JS/HTML PLAYGROUND & CHALLENGES
+    // ============================================================
+    class OmniCodingEngine {
+      constructor() {
+        this.mode = 'challenges'; // 'challenges' | 'sandbox'
+        this.sandboxMode = 'js';  // 'js' | 'html'
+        this.activeChallengeId = 'ch_twosum';
+        this.activeSnippetKey = 'quicksort';
+        this.showHint = false;
+        this.isRunning = false;
+        this.activeWorker = null;
+        this.activeBlobUrl = null;
+        this.activeIframe = null;
+        this.activeMsgHandler = null;
+        this.activeTimer = null;
+        this.solvedSet = this.loadSolved();
+        this.drafts = this.loadDrafts();
+        this.sandboxCode = {
+          js: (window.CODING_SNIPPETS && window.CODING_SNIPPETS.quicksort) ? window.CODING_SNIPPETS.quicksort.code : 'console.log("Hello OmniVerse!");',
+          html: (window.CODING_SNIPPETS && window.CODING_SNIPPETS.html_card) ? window.CODING_SNIPPETS.html_card.code : '<h1>Hello!</h1>'
+        };
+      }
+
+      loadSolved() {
+        try {
+          const raw = window.safeStorage ? window.safeStorage.getItem('omni_solved_coding') : null;
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) { return new Set(); }
+      }
+
+      saveSolved() {
+        try {
+          if (window.safeStorage) window.safeStorage.setItem('omni_solved_coding', JSON.stringify([...this.solvedSet]));
+        } catch (e) {}
+      }
+
+      loadDrafts() {
+        try {
+          const raw = window.safeStorage ? window.safeStorage.getItem('omni_coding_drafts') : null;
+          const obj = raw ? JSON.parse(raw) : {};
+          return (obj && typeof obj === 'object') ? obj : {};
+        } catch (e) { return {}; }
+      }
+
+      saveDraft(chId, code) {
+        this.drafts[chId] = code;
+        try {
+          if (window.safeStorage) window.safeStorage.setItem('omni_coding_drafts', JSON.stringify(this.drafts));
+        } catch (e) {}
+      }
+
+      getChallenges() {
+        return (typeof window !== 'undefined' && Array.isArray(window.CODING_CHALLENGES)) ? window.CODING_CHALLENGES : [];
+      }
+
+      getActiveChallenge() {
+        const list = this.getChallenges();
+        return list.find(c => c.id === this.activeChallengeId) || list[0] || null;
+      }
+
+      cleanup() {
+        if (this.activeTimer) { clearTimeout(this.activeTimer); this.activeTimer = null; }
+        if (this.activeWorker) {
+          try { this.activeWorker.terminate(); } catch (e) {}
+          this.activeWorker = null;
+        }
+        if (this.activeBlobUrl) {
+          try { URL.revokeObjectURL(this.activeBlobUrl); } catch (e) {}
+          this.activeBlobUrl = null;
+        }
+        if (this.activeMsgHandler) {
+          window.removeEventListener('message', this.activeMsgHandler);
+          this.activeMsgHandler = null;
+        }
+        if (this.activeIframe) {
+          try { this.activeIframe.remove(); } catch (e) {}
+          this.activeIframe = null;
+        }
+        this.isRunning = false;
+      }
+
+      setMode(mode) {
+        this.cleanup();
+        this.mode = (mode === 'sandbox') ? 'sandbox' : 'challenges';
+        const targetHash = this.mode === 'sandbox' ? '#/coding?mode=sandbox' : '#/coding?mode=challenges';
+        if (typeof history !== 'undefined' && history.replaceState) {
+          history.replaceState(null, '', targetHash);
+        }
+        if (window.app && typeof window.app.renderCoding === 'function') {
+          window.app.renderCoding(targetHash);
+        }
+      }
+
+      selectChallenge(id) {
+        this.cleanup();
+        this.activeChallengeId = id;
+        this.showHint = false;
+        if (window.app) window.app.renderCoding('#/coding?mode=challenges');
+      }
+
+      toggleHint() {
+        this.showHint = !this.showHint;
+        const box = document.getElementById('coding-hint-box');
+        if (box) box.style.display = this.showHint ? 'block' : 'none';
+      }
+
+      setSandboxMode(sm) {
+        this.cleanup();
+        this.sandboxMode = (sm === 'html') ? 'html' : 'js';
+        if (this.sandboxMode === 'html' && this.activeSnippetKey !== 'html_card') {
+          this.activeSnippetKey = 'html_card';
+        } else if (this.sandboxMode === 'js' && this.activeSnippetKey === 'html_card') {
+          this.activeSnippetKey = 'quicksort';
+        }
+        if (window.app) window.app.renderCoding('#/coding?mode=sandbox');
+      }
+
+      loadSnippet(key) {
+        const snips = window.CODING_SNIPPETS || {};
+        const sn = snips[key];
+        if (!sn) return;
+        this.activeSnippetKey = key;
+        this.sandboxMode = sn.mode === 'html' ? 'html' : 'js';
+        this.sandboxCode[this.sandboxMode] = sn.code;
+        if (window.app) window.app.renderCoding('#/coding?mode=sandbox');
+      }
+
+      resetCurrentCode() {
+        if (this.mode === 'challenges') {
+          const ch = this.getActiveChallenge();
+          if (!ch) return;
+          delete this.drafts[ch.id];
+          this.saveDraft(ch.id, ch.starterCode);
+          const ed = document.getElementById('coding-editor');
+          if (ed) ed.value = ch.starterCode;
+          if (window.app) window.app.showToast('↺ รีเซ็ตโค้ดเริ่มต้นเรียบร้อย');
+        } else {
+          this.loadSnippet(this.activeSnippetKey || 'quicksort');
+        }
+      }
+
+      onEditorInput(val) {
+        if (this.mode === 'challenges') {
+          const ch = this.getActiveChallenge();
+          if (ch) this.saveDraft(ch.id, val);
+        } else {
+          this.sandboxCode[this.sandboxMode] = val;
+        }
+      }
+
+      handleEditorKeyDown(e) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const el = e.target;
+          const start = el.selectionStart;
+          const end = el.selectionEnd;
+          el.value = el.value.substring(0, start) + '  ' + el.value.substring(end);
+          el.selectionStart = el.selectionEnd = start + 2;
+          this.onEditorInput(el.value);
+        } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          if (this.mode === 'challenges') this.submitChallenge();
+          else this.runSandbox();
+        }
+      }
+
+      askAiMentor() {
+        const ch = this.getActiveChallenge();
+        const ed = document.getElementById('coding-editor');
+        const code = ed ? ed.value : '';
+        if (typeof omniAI === 'undefined') return;
+        omniAI.open();
+        const prompt = ch
+          ? `ช่วยใบ้แนวคิดการแก้โจทย์อัลกอริทึม "${ch.titleEn}" (${ch.fnName}) จากโค้ดที่ฉันเขียนตอนนี้หน่อยครับ (ไม่ต้องเฉลยโค้ดเต็ม):\n\`\`\`js\n${code.slice(0, 600)}\n\`\`\``
+          : 'ช่วยอธิบายเทคนิคการแก้ปัญหาอัลกอริทึมและวิเคราะห์ Big-O จากโค้ดนี้หน่อยครับ';
+        omniAI.sendMessage(prompt);
+      }
+
+      buildRunnerSource(userCode, testSpec, runId, isWorker) {
+        const specJson = JSON.stringify(testSpec || null);
+        const codeJson = JSON.stringify(String(userCode || ''));
+        const idJson = JSON.stringify(runId);
+        return `
+          (async function(){
+            const send = ${isWorker ? 'function(m){ postMessage(m); }' : 'function(m){ parent.postMessage(m, "*"); }'};
+            const logs = [];
+            const safeSerialize = (v) => {
+              if (v === undefined) return 'undefined';
+              if (typeof v === 'number' && Number.isNaN(v)) return 'NaN';
+              if (typeof v === 'number' && !Number.isFinite(v)) return String(v);
+              if (typeof v === 'bigint') return v.toString() + 'n';
+              if (typeof v === 'function') return '[Function ' + (v.name || 'anonymous') + ']';
+              if (typeof v === 'string') return JSON.stringify(v);
+              try { return JSON.stringify(v); } catch(e) { return '[Circular]'; }
+            };
+            const deepEqual = (a, b, depth = 0) => {
+              if (depth > 32) return false;
+              if (Object.is(a, b)) return true;
+              if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+              if (Array.isArray(a) !== Array.isArray(b)) return false;
+              if (Array.isArray(a)) {
+                if (a.length !== b.length) return false;
+                for (let i = 0; i < a.length; i++) {
+                  if (!deepEqual(a[i], b[i], depth + 1)) return false;
+                }
+                return true;
+              }
+              const keysA = Object.keys(a);
+              const keysB = Object.keys(b);
+              if (keysA.length !== keysB.length) return false;
+              for (let i = 0; i < keysA.length; i++) {
+                const k = keysA[i];
+                if (!Object.prototype.hasOwnProperty.call(b, k)) return false;
+                if (!deepEqual(a[k], b[k], depth + 1)) return false;
+              }
+              return true;
+            };
+            const fmt = (v) => {
+              if (typeof v === 'string') return v;
+              return safeSerialize(v);
+            };
+            const pushLog = (lvl, args) => {
+              if (logs.length >= 80) return;
+              logs.push({ lvl, text: Array.from(args).map(fmt).join(' ') });
+            };
+            const fakeConsole = {
+              log: function(){ pushLog('log', arguments); },
+              warn: function(){ pushLog('warn', arguments); },
+              error: function(){ pushLog('error', arguments); },
+              info: function(){ pushLog('log', arguments); }
+            };
+            const userCode = ${codeJson};
+            const testSpec = ${specJson};
+            const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+            try {
+              const console = fakeConsole;
+              let results = null;
+              if (testSpec && testSpec.fnName) {
+                const fn = new Function('console', userCode + '\\n;return (typeof ' + testSpec.fnName + ' === "function") ? ' + testSpec.fnName + ' : null;')(fakeConsole);
+                if (!fn) {
+                  throw new Error('ไม่พบฟังก์ชันชื่อ "' + testSpec.fnName + '" กรุณาอย่าเปลี่ยนชื่อฟังก์ชัน');
+                }
+                results = [];
+                for (let idx = 0; idx < testSpec.tests.length; idx++) {
+                  const tc = testSpec.tests[idx];
+                  const clonedArgs = JSON.parse(JSON.stringify(tc.args));
+                  const actual = await fn.apply(null, clonedArgs);
+                  let pass = false;
+                  try { pass = deepEqual(actual, tc.expected); } catch (eqErr) { pass = false; }
+                  results.push({
+                    argsText: safeSerialize(tc.args),
+                    expectedText: safeSerialize(tc.expected),
+                    actualText: safeSerialize(actual),
+                    pass: pass
+                  });
+                }
+              } else {
+                await new Function('console', 'return (async () => {' + userCode + '\\n})();')(fakeConsole);
+              }
+              const elapsedMs = Math.max(0, Math.round((((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0) * 10) / 10);
+              send({ runId: ${idJson}, ok: true, logs, results, elapsedMs });
+            } catch (err) {
+              const elapsedMs = Math.max(0, Math.round((((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0) * 10) / 10);
+              send({ runId: ${idJson}, ok: false, logs, results: null, elapsedMs, error: (err && err.message) ? err.message : String(err) });
+            }
+          })();
+        `;
+      }
+
+      executeJsIsolated(userCode, testSpec = null, timeoutMs = 1800) {
+        this.cleanup();
+        this.isRunning = true;
+        const runId = 'run_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (payload) => {
+            if (settled) return;
+            settled = true;
+            this.cleanup();
+            resolve(payload);
+          };
+
+          this.activeTimer = setTimeout(() => {
+            finish({ ok: false, timedOut: true, logs: [], results: null, elapsedMs: timeoutMs, error: '⏱️ โค้ดทำงานเกินเวลา 1.8 วินาที (อาจเกิด Infinite Loop)' });
+          }, timeoutMs);
+
+          // Primary sandbox: Blob Web Worker (hard terminate on HTTP/HTTPS)
+          try {
+            if (typeof Worker === 'function' && typeof Blob === 'function' && typeof URL !== 'undefined') {
+              const wSrc = this.buildRunnerSource(userCode, testSpec, runId, true);
+              const blob = new Blob([wSrc], { type: 'application/javascript' });
+              const blobUrl = URL.createObjectURL(blob);
+              this.activeBlobUrl = blobUrl;
+              const worker = new Worker(blobUrl);
+              this.activeWorker = worker;
+              worker.onmessage = (ev) => {
+                if (ev.data && ev.data.runId === runId) finish(ev.data);
+              };
+              worker.onerror = (ev) => {
+                finish({ ok: false, logs: [], results: null, elapsedMs: 0, error: ev.message || 'Worker runtime error' });
+              };
+              return;
+            }
+          } catch (workerErr) {
+            // Expected SecurityError on file:// origins -> fall back to sandboxed iframe below
+          }
+
+          // Fallback sandbox (works on file:// with zero same-origin DOM/storage access)
+          const iSrc = this.buildRunnerSource(userCode, testSpec, runId, false);
+          const iframe = document.createElement('iframe');
+          iframe.setAttribute('sandbox', 'allow-scripts');
+          iframe.style.display = 'none';
+          const handler = (ev) => {
+            if (ev.data && ev.data.runId === runId) {
+              finish(ev.data);
+            }
+          };
+          this.activeMsgHandler = handler;
+          this.activeIframe = iframe;
+          window.addEventListener('message', handler);
+          iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><script>' + iSrc.replace(/<\/script>/gi, '<\\/script>') + '<\/script></body></html>';
+          document.body.appendChild(iframe);
+        });
+      }
+
+      renderOutput(res, isTestRun) {
+        const out = document.getElementById('coding-console-out');
+        if (!out) return;
+        const esc = (s) => app.escapeHtml(typeof s === 'string' ? s : JSON.stringify(s));
+        let html = `<div style="color:#94a3b8;font-size:0.75rem;margin-bottom:0.45rem;">⏱️ เวลาประมวลผล: <strong>${res.elapsedMs || 0} ms</strong> • โหมดแยกส่วนปลอดภัย (Sandbox)</div>`;
+
+        if (res.logs && res.logs.length > 0) {
+          html += `<div style="margin-bottom:0.6rem;padding-bottom:0.5rem;border-bottom:1px dashed rgba(255,255,255,0.12);">`;
+          html += res.logs.map(l => {
+            const c = l.lvl === 'error' ? '#f87171' : (l.lvl === 'warn' ? '#fbbf24' : '#e2e8f0');
+            return `<div style="color:${c};white-space:pre-wrap;">&gt; ${esc(l.text)}</div>`;
+          }).join('');
+          html += `</div>`;
+        }
+
+        if (!res.ok) {
+          html += `<div style="color:#f87171;font-weight:700;white-space:pre-wrap;">❌ เกิดข้อผิดพลาด: ${esc(res.error || 'Unknown Error')}</div>`;
+        } else if (isTestRun && Array.isArray(res.results)) {
+          const passed = res.results.filter(r => r.pass).length;
+          const total = res.results.length;
+          const allPass = passed === total;
+          html += `<div style="font-weight:800;font-size:0.9rem;color:${allPass ? '#4ade80' : '#fbbf24'};margin-bottom:0.35rem;">${allPass ? '🎉 ผ่านครบทุก Test Cases!' : '⚠️ ผ่าน ' + passed + ' / ' + total + ' กรณีทดสอบ'}</div>`;
+          html += res.results.map((r, idx) => `
+            <div class="coding-test-row ${r.pass ? 'pass' : 'fail'}">
+              <div>
+                <strong>${r.pass ? '✅' : '❌'} Case #${idx + 1}:</strong>
+                <code>${esc(r.argsText !== undefined ? r.argsText : JSON.stringify(r.args))}</code><br>
+                <span>คาดหวัง: <code>${esc(r.expectedText !== undefined ? r.expectedText : JSON.stringify(r.expected))}</code> • ได้รับ: <code>${esc(r.actualText !== undefined ? r.actualText : JSON.stringify(r.actual))}</code></span>
+              </div>
+              <span style="font-weight:800;flex-shrink:0;">${r.pass ? 'PASS' : 'FAIL'}</span>
+            </div>
+          `).join('');
+        } else if (!res.logs || res.logs.length === 0) {
+          html += `<div style="color:#4ade80;">✓ รันโค้ดสำเร็จ (ไม่มีข้อความจาก console.log)</div>`;
+        }
+
+        out.innerHTML = html;
+      }
+
+      async runConsoleOnly() {
+        const ed = document.getElementById('coding-editor');
+        if (!ed) return;
+        const out = document.getElementById('coding-console-out');
+        if (out) out.innerHTML = '<div style="color:#38bdf8;">⏳ กำลังรันโค้ด...</div>';
+        const res = await this.executeJsIsolated(ed.value, null, 1800);
+        this.renderOutput(res, false);
+      }
+
+      async submitChallenge() {
+        const ch = this.getActiveChallenge();
+        const ed = document.getElementById('coding-editor');
+        if (!ch || !ed) return;
+        const out = document.getElementById('coding-console-out');
+        if (out) out.innerHTML = '<div style="color:#38bdf8;">⏳ กำลังตรวจ Test Cases...</div>';
+        const res = await this.executeJsIsolated(ed.value, { fnName: ch.fnName, tests: ch.tests }, 1800);
+        this.renderOutput(res, true);
+
+        if (res.ok && Array.isArray(res.results) && res.results.every(r => r.pass)) {
+          if (window.soundEngine && typeof window.soundEngine.playSuccess === 'function') window.soundEngine.playSuccess();
+          if (typeof omniQuest !== 'undefined') {
+            omniQuest.recordAction('run_lab');
+            omniQuest.recordAction('pass_quiz');
+          }
+          const isFirst = !this.solvedSet.has(ch.id);
+          if (isFirst) {
+            this.solvedSet.add(ch.id);
+            this.saveSolved();
+            if (window.app && typeof window.app.awardXp === 'function') {
+              window.app.awardXp(ch.xp, 'พิชิตโจทย์โค้ด ' + ch.titleEn);
+            }
+            const pill = document.getElementById('ch-pill-' + ch.id);
+            if (pill) pill.classList.add('solved');
+            const badge = document.getElementById('coding-solved-count');
+            if (badge) badge.textContent = `${this.solvedSet.size} / ${this.getChallenges().length}`;
+          } else if (window.app) {
+            window.app.showToast('✅ ผ่านครบทุก Test Cases! (คุณพิชิตโจทย์นี้รับ EXP ไปแล้ว)');
+          }
+        } else if (window.soundEngine && typeof window.soundEngine.playWrong === 'function') {
+          window.soundEngine.playWrong();
+        }
+      }
+
+      async runSandbox() {
+        const ed = document.getElementById('coding-editor');
+        if (!ed) return;
+        this.sandboxCode[this.sandboxMode] = ed.value;
+        if (this.sandboxMode === 'html') {
+          const frame = document.getElementById('coding-html-preview');
+          if (frame) frame.srcdoc = ed.value;
+        } else {
+          await this.runConsoleOnly();
+        }
+      }
+    }
+
+    const omniCoding = new OmniCodingEngine();
+    window.omniCoding = omniCoding;
 
     
     // ============================================================
@@ -9538,23 +10957,26 @@ class AppController {
 
         // 1.5. OmniLab Interactive Tools matching
         const OMNILAB_TOOLS = [
-          { tab: 'grapher', icon: '📈', title: 'Interactive Math Grapher (เครื่องวาดกราฟคณิตศาสตร์)', sub: 'พล็อตกราฟฟังก์ชัน ตรีโกณมิติ อนุพันธ์แคลคูลัส', badge: 'ห้องแล็บ' },
-          { tab: 'projectile', icon: '🚀', title: 'Physics Projectile Simulator (แบบจำลองโพรเจกไทล์)', sub: 'จำลองการเคลื่อนที่และแรงโน้มถ่วง โลก/ดวงจันทร์/ดาวอังคาร', badge: 'ห้องแล็บ' },
-          { tab: 'wave', icon: '🌊', title: 'Wave Interference Lab (การแทรกสอดของคลื่น)', sub: 'จำลองคลื่นซ้อนทับ ความถี่ แอมพลิจูด และผลต่างเฟส', badge: 'ห้องแล็บ' },
-          { tab: 'logic', icon: '💻', title: 'Logic Gates & Base Converter (ลอจิกเกตและเลขฐาน)', sub: 'แปลงเลขฐาน 2/8/10/16 ทูเวย์ และทดลองวงจรตรรกศาสตร์', badge: 'ห้องแล็บ' },
-          { tab: 'chemistry', icon: '🧪', title: 'Chemistry Molar Mass Calculator (คำนวณมวลโมเลกุล)', sub: 'วิเคราะห์สูตรเคมี คำนวณมวลโมเลกุลและร้อยละของธาตุ', badge: 'ห้องแล็บ' },
-          { tab: 'compound', icon: '💰', title: 'Compound Interest Simulator (ดอกเบี้ยทบต้น)', sub: 'จำลองการเติบโตของเงินออมและการลงทุนระยะยาว', badge: 'ห้องแล็บ' }
+          { link: '#/coding', icon: '💻', title: 'Coding Playground & Challenges (สนามฝึกเขียนโค้ด & อัลกอริทึม)', sub: 'เขียนรัน JS/HTML สด พร้อมโจทย์ 8 ข้อตรวจ Test Cases รับ EXP', badge: 'ฝึกฝน' },
+          { link: '#/lab?tool=algo', icon: '📊', title: 'Algorithm & Sorting Visualizer (จำลองภาพอัลกอริทึม)', sub: 'Bubble, Selection, Insertion, Merge, Quick, Linear & Binary Search', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=periodic', icon: '⚛️', title: 'Interactive Periodic Table 118 (ตารางธาตุ 118 ธาตุ)', sub: 'กรองหมู่ธาตุ ค้นหา และปรับอุณหภูมิดูสถานะ S/L/G', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=grapher', icon: '📈', title: 'Interactive Math Grapher (เครื่องวาดกราฟคณิตศาสตร์)', sub: 'พล็อตกราฟฟังก์ชัน ตรีโกณมิติ อนุพันธ์แคลคูลัส', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=projectile', icon: '🚀', title: 'Physics Projectile Simulator (แบบจำลองโพรเจกไทล์)', sub: 'จำลองการเคลื่อนที่และแรงโน้มถ่วง โลก/ดวงจันทร์/ดาวอังคาร', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=wave', icon: '🌊', title: 'Wave Interference Lab (การแทรกสอดของคลื่น)', sub: 'จำลองคลื่นซ้อนทับ ความถี่ แอมพลิจูด และผลต่างเฟส', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=logic', icon: '💻', title: 'Logic Gates & Base Converter (ลอจิกเกตและเลขฐาน)', sub: 'แปลงเลขฐาน 2/8/10/16 ทูเวย์ และทดลองวงจรตรรกศาสตร์', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=chemistry', icon: '🧪', title: 'Chemistry Molar Mass Calculator (คำนวณมวลโมเลกุล)', sub: 'วิเคราะห์สูตรเคมี คำนวณมวลโมเลกุลและร้อยละของธาตุ (ครบ 118 ธาตุ)', badge: 'ห้องแล็บ' },
+          { link: '#/lab?tool=compound', icon: '💰', title: 'Compound Interest Simulator (ดอกเบี้ยทบต้น)', sub: 'จำลองการเติบโตของเงินออมและการลงทุนระยะยาว', badge: 'ห้องแล็บ' }
         ];
 
         OMNILAB_TOOLS.forEach(tool => {
-          if (tool.title.toLowerCase().includes(q) || tool.sub.toLowerCase().includes(q) || 'แล็บ lab simulator เครื่องคิดเลข กราฟ'.includes(q)) {
+          if (tool.title.toLowerCase().includes(q) || tool.sub.toLowerCase().includes(q) || 'แล็บ lab simulator เครื่องคิดเลข กราฟ โค้ด code ตารางธาตุ อัลกอริทึม ฝึกฝน'.includes(q)) {
             matches.push({
               type: 'lab',
               badge: tool.badge,
               icon: tool.icon,
               title: tool.title,
               sub: tool.sub,
-              link: `#/lab?tool=${tool.tab}`,
+              link: tool.link,
               color: '#38bdf8'
             });
           }
@@ -9972,27 +11394,56 @@ class AppController {
           { id: 'grand_master', name: 'มหาปราชญ์ 500 EXP', icon: '👑', desc: 'สะสมแต้มความรู้ครบ 500 EXP', unlocked: xp >= 500, progress: `${Math.min(500, xp)}/500 EXP` }
         ];
       }
+      syncActiveNavHighlight(hash) {
+        const cleanHash = hash || '#/';
+        const baseHash = cleanHash.split('?')[0];
+        document.querySelectorAll('.thm-dropdown-item').forEach((item) => {
+          const target = item.getAttribute('data-route');
+          if (!target) {
+            item.classList.remove('active');
+            return;
+          }
+          let isActive = false;
+          if (target.includes('?')) {
+            isActive = (cleanHash === target);
+          } else if (target === '#/lab') {
+            isActive = (cleanHash === '#/lab') || (cleanHash.startsWith('#/lab?') && cleanHash !== '#/lab?tool=algo' && cleanHash !== '#/lab?tool=periodic');
+          } else if (target === '#/') {
+            isActive = (cleanHash === '#/' || cleanHash === '');
+          } else {
+            isActive = (baseHash === target || baseHash.startsWith(target + '/'));
+          }
+          item.classList.toggle('active', isActive);
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach((item) => {
+          const target = item.getAttribute('data-route');
+          if (!target) {
+            item.classList.remove('active');
+            return;
+          }
+          let isActive = false;
+          if (target === '#/coding') {
+            isActive = baseHash.startsWith('#/coding') || baseHash.startsWith('#/lab');
+          } else if (target === '#/') {
+            isActive = (cleanHash === '#/' || cleanHash === '');
+          } else {
+            isActive = (baseHash === target || baseHash.startsWith(target));
+          }
+          item.classList.toggle('active', isActive);
+        });
+
+        document.querySelectorAll('.thm-nav-dropdown').forEach(dd => {
+          dd.classList.toggle('active', !!dd.querySelector('.thm-dropdown-item.active'));
+        });
+      }
+
       handleRoute() {
         const hash = window.location.hash || '#/';
+        if (typeof omniLab !== 'undefined' && omniLab.stopAll) omniLab.stopAll();
+        if (typeof omniCoding !== 'undefined' && omniCoding.cleanup) omniCoding.cleanup();
         themeManager.setTheme('default');
-
-        document.querySelectorAll('.thm-dropdown-item, .mobile-nav-item').forEach((item) => {
-          const target = item.getAttribute('data-route');
-          if (target && (hash === target || (target !== '#/' && hash.startsWith(target)))) {
-            item.classList.add('active');
-          } else if (target === '#/' && (hash === '#/' || hash === '')) {
-            item.classList.add('active');
-          } else {
-            item.classList.remove('active');
-          }
-        });
-
-        // Highlight parent dropdown if any child item is active
-        document.querySelectorAll('.thm-nav-dropdown').forEach(dd => {
-          const hasActiveChild = dd.querySelector('.thm-dropdown-item.active');
-          if (hasActiveChild) dd.classList.add('active');
-          else dd.classList.remove('active');
-        });
+        this.syncActiveNavHighlight(hash);
 
         if (hash === '#/' || hash === '') this.renderHome();
         else if (hash.startsWith('#/discipline/')) this.renderDiscipline(hash.replace('#/discipline/', ''));
@@ -10000,6 +11451,7 @@ class AppController {
         else if (hash.startsWith('#/quiz/')) this.renderQuiz(hash.replace('#/quiz/', ''));
         else if (hash === '#/flashcards' || hash.startsWith('#/flashcards')) this.renderFlashcards(hash);
         else if (hash === '#/lab' || hash.startsWith('#/lab')) this.renderLab(hash);
+        else if (hash === '#/coding' || hash.startsWith('#/coding')) this.renderCoding(hash);
         else if (hash === '#/ranks' || hash.startsWith('#/ranks')) {
           const tab = hash.includes('tab=rewards') ? 'rewards' : (hash.includes('tab=quests') ? 'quests' : 'ranks');
           this.renderRanksView(tab);
@@ -10057,7 +11509,11 @@ class AppController {
         }
         omniLab.activeTab = toolParam;
 
+        if (typeof omniQuest !== 'undefined') omniQuest.recordAction('run_lab');
+
         const tabs = [
+          { id: 'algo', icon: '📊', name: 'จำลองอัลกอริทึม' },
+          { id: 'periodic', icon: '⚛️', name: 'ตารางธาตุ 118' },
           { id: 'grapher', icon: '📈', name: 'กราฟคณิตศาสตร์' },
           { id: 'projectile', icon: '🚀', name: 'ฟิสิกส์โพรเจกไทล์' },
           { id: 'wave', icon: '🌊', name: 'การแทรกสอดของคลื่น' },
@@ -10107,7 +11563,9 @@ class AppController {
 
         // Initialize active lab tool after DOM render
         setTimeout(() => {
-          if (omniLab.activeTab === 'grapher') omniLab.initGrapher();
+          if (omniLab.activeTab === 'algo') omniLab.initAlgo();
+          else if (omniLab.activeTab === 'periodic') omniLab.initPeriodic();
+          else if (omniLab.activeTab === 'grapher') omniLab.initGrapher();
           else if (omniLab.activeTab === 'projectile') omniLab.initProjectile();
           else if (omniLab.activeTab === 'wave') omniLab.initWave();
           else if (omniLab.activeTab === 'logic') omniLab.initLogic();
@@ -10477,8 +11935,241 @@ class AppController {
               </div>
             `;
 
+          case 'algo':
+            return `
+              <div class="omnilab-grid-2">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+                    <div style="font-weight:800;color:#38bdf8;font-size:1.05rem;" id="algo-title-text">Quick Sort</div>
+                    <span id="algo-target-badge" style="display:none;background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.5);color:#fde047;padding:0.2rem 0.6rem;border-radius:999px;font-size:0.78rem;font-weight:700;"></span>
+                  </div>
+                  <div class="algo-complexity-bar">
+                    <span class="algo-badge" id="algo-best">Best: O(n log n)</span>
+                    <span class="algo-badge" id="algo-avg">Avg: O(n log n)</span>
+                    <span class="algo-badge" id="algo-worst">Worst: O(n²)</span>
+                    <span class="algo-badge" id="algo-space" style="border-color:rgba(168,85,247,0.4);color:#d8b4fe;background:rgba(168,85,247,0.14);">Space: O(log n)</span>
+                  </div>
+                  <div class="omnilab-canvas-box" style="min-height:360px;">
+                    <canvas id="canvas-algo-vis" class="omnilab-canvas"></canvas>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.65rem;font-size:0.75rem;color:#94a3b8;">
+                    <span>🟦 ปกติ</span><span>🟥 เปรียบเทียบ/สลับ</span><span>🟨 Pivot/ขอบเขต</span><span>🟩 เรียงแล้ว/พบเป้าหมาย</span><span>⬛ ตัดออกแล้ว (Binary)</span>
+                  </div>
+                  <div class="omnilab-metrics-grid">
+                    <div class="omnilab-metric-card"><div class="omnilab-metric-label">การเปรียบเทียบ</div><div class="omnilab-metric-number" id="metric-algo-comp" style="color:#f43f5e;">0</div></div>
+                    <div class="omnilab-metric-card"><div class="omnilab-metric-label">การสลับ/เขียนค่า</div><div class="omnilab-metric-number" id="metric-algo-swap" style="color:#fbbf24;">0</div></div>
+                    <div class="omnilab-metric-card"><div class="omnilab-metric-label">ขั้นตอน</div><div class="omnilab-metric-number" id="metric-algo-step" style="color:#38bdf8;">0 / 0</div></div>
+                    <div class="omnilab-metric-card"><div class="omnilab-metric-label">สถานะ</div><div class="omnilab-metric-number" id="metric-algo-status" style="font-size:0.95rem;color:#4ade80;">พร้อม</div></div>
+                  </div>
+                </div>
+
+                <div class="omnilab-control-card">
+                  <div style="font-weight:700;font-size:0.95rem;color:#fff;">เลือกอัลกอริทึม</div>
+                  <div class="omnilab-pill-group">
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='bubble'?'active':''}" data-algo="bubble" onclick="omniLab.setAlgoType('bubble')">Bubble</button>
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='selection'?'active':''}" data-algo="selection" onclick="omniLab.setAlgoType('selection')">Selection</button>
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='insertion'?'active':''}" data-algo="insertion" onclick="omniLab.setAlgoType('insertion')">Insertion</button>
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='merge'?'active':''}" data-algo="merge" onclick="omniLab.setAlgoType('merge')">Merge</button>
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='quick'?'active':''}" data-algo="quick" onclick="omniLab.setAlgoType('quick')">Quick</button>
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='linear'?'active':''}" data-algo="linear" onclick="omniLab.setAlgoType('linear')">Linear Search</button>
+                    <button class="omnilab-pill-btn algo-type-btn ${omniLab.algo.type==='binary'?'active':''}" data-algo="binary" onclick="omniLab.setAlgoType('binary')">Binary Search</button>
+                  </div>
+
+                  <div class="omnilab-slider-row">
+                    <div class="omnilab-slider-header"><span>ขนาดข้อมูล</span><span class="omnilab-slider-val" id="val-algo-size">${omniLab.algo.size} ช่อง</span></div>
+                    <input type="range" id="algo-slider-size" min="8" max="60" step="2" value="${omniLab.algo.size}" oninput="omniLab.updateAlgoParams()">
+                  </div>
+                  <div class="omnilab-slider-row">
+                    <div class="omnilab-slider-header"><span>ความเร็ว</span><span class="omnilab-slider-val" id="val-algo-speed">ระดับ ${omniLab.algo.speed}/10</span></div>
+                    <input type="range" id="algo-slider-speed" min="1" max="10" step="1" value="${omniLab.algo.speed}" oninput="omniLab.updateAlgoParams()">
+                  </div>
+
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button id="btn-algo-play" class="btn btn-primary" style="flex:1;padding:0.55rem;" onclick="omniLab.toggleAlgoPlay()">▶ เริ่มจำลอง</button>
+                    <button class="btn btn-outline" style="padding:0.55rem 0.85rem;" onclick="omniLab.stepAlgoOnce()">⏭ ทีละขั้น</button>
+                  </div>
+                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <button class="btn btn-outline" style="flex:1;font-size:0.78rem;padding:0.45rem;" onclick="omniLab.resetAlgoRun()">↺ รีเซ็ตขั้น 0</button>
+                    <button class="btn btn-outline" style="flex:1;font-size:0.78rem;padding:0.45rem;" onclick="omniLab.shuffleAlgoArray(false)">🔀 สุ่มใหม่</button>
+                    <button class="btn btn-outline" style="flex:1;font-size:0.78rem;padding:0.45rem;" onclick="omniLab.shuffleAlgoArray(true)">↘ เรียงกลับ</button>
+                  </div>
+                  <div id="algo-desc-text" style="background:rgba(0,0,0,0.3);border-radius:8px;padding:0.75rem;font-size:0.82rem;color:#cbd5e1;line-height:1.5;"></div>
+                </div>
+              </div>
+            `;
+
+          case 'periodic': {
+            const cats = (typeof window !== 'undefined' && window.PERIODIC_CATEGORIES) ? window.PERIODIC_CATEGORIES : { all: { label: 'ทั้งหมด (118)', color: '#38bdf8' } };
+            return `
+              <div>
+                <div class="ptable-controls">
+                  <div style="display:flex;align-items:center;gap:0.6rem;flex:1;min-width:220px;">
+                    <input type="text" class="form-input" placeholder="🔍 ค้นหาธาตุ เช่น Fe, ทองคำ, Gold หรือเลขอะตอม 79..." value="${this.escapeHtml(omniLab.ptable.search)}" oninput="omniLab.searchPeriodic(this.value)" style="max-width:380px;padding:0.48rem 0.85rem;font-size:0.86rem;">
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;background:rgba(0,0,0,0.3);padding:0.45rem 0.8rem;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+                    <span style="font-size:0.78rem;color:#94a3b8;">🌡️ อุณหภูมิ:</span>
+                    <input type="range" min="1" max="6000" step="10" value="${omniLab.ptable.tempK}" oninput="omniLab.updatePeriodicTemp(this.value)" style="width:140px;">
+                    <span id="val-ptable-temp" style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:#38bdf8;">${omniLab.ptable.tempK} K (${omniLab.ptable.tempK - 273}°C)</span>
+                  </div>
+                </div>
+
+                <div class="ptable-cat-pills">
+                  ${Object.entries(cats).map(([k, v]) => `
+                    <button type="button" class="ptable-cat-btn ${omniLab.ptable.category === k ? 'active' : ''}" data-cat="${k}" style="--cat-color:${v.color};" onclick="omniLab.filterPeriodicCategory('${k}')">${v.label}</button>
+                  `).join('')}
+                </div>
+
+                <div class="ptable-grid-wrap">
+                  <div id="ptable-grid" class="ptable-grid"></div>
+                </div>
+
+                <div id="ptable-inspector" class="ptable-inspector"></div>
+              </div>
+            `;
+          }
+
           default:
             return '<div>เลือกแล็บที่ต้องการทดลอง</div>';
+        }
+      }
+
+      renderCoding(hash = '') {
+        window.scrollTo(0, 0);
+        const view = document.getElementById('app-view');
+        if (!view) return;
+
+        if (hash.includes('mode=sandbox')) omniCoding.mode = 'sandbox';
+        else if (hash.includes('mode=challenges')) omniCoding.mode = 'challenges';
+
+        const challenges = omniCoding.getChallenges();
+        const activeCh = omniCoding.getActiveChallenge();
+        const solvedCount = omniCoding.solvedSet.size;
+        const snippets = (typeof window !== 'undefined' && window.CODING_SNIPPETS) ? window.CODING_SNIPPETS : {};
+
+        let bodyHtml = '';
+        if (omniCoding.mode === 'challenges' && activeCh) {
+          const code = (omniCoding.drafts[activeCh.id] !== undefined) ? omniCoding.drafts[activeCh.id] : activeCh.starterCode;
+          const isSolved = omniCoding.solvedSet.has(activeCh.id);
+          bodyHtml = `
+            <div class="coding-challenge-strip">
+              ${challenges.map(ch => {
+                const done = omniCoding.solvedSet.has(ch.id);
+                const act = ch.id === activeCh.id;
+                return `
+                  <button type="button" id="ch-pill-${ch.id}" class="coding-ch-pill ${act ? 'active' : ''} ${done ? 'solved' : ''}" onclick="omniCoding.selectChallenge('${ch.id}')">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;margin-bottom:0.25rem;">
+                      <span style="color:#38bdf8;font-weight:700;">${ch.tierTh} • +${ch.xp} XP</span>
+                      <span>${done ? '✅' : '○'}</span>
+                    </div>
+                    <div style="font-size:0.84rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${this.escapeHtml(ch.titleEn)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="coding-grid">
+              <div class="coding-panel">
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+                  <span class="algo-badge">${activeCh.tierTh}</span>
+                  <span class="algo-badge" style="color:#fbbf24;border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.12);">+${activeCh.xp} EXP</span>
+                  ${isSolved ? '<span class="algo-badge" style="color:#4ade80;border-color:rgba(74,222,128,0.45);background:rgba(74,222,128,0.12);">✅ พิชิตแล้ว</span>' : ''}
+                </div>
+                <h2 style="font-size:1.3rem;color:#fff;margin:0 0 0.2rem;">${this.escapeHtml(activeCh.titleTh)}</h2>
+                <div style="font-size:0.82rem;color:#38bdf8;font-family:var(--font-mono);margin-bottom:0.85rem;">${this.escapeHtml(activeCh.titleEn)} • ${this.escapeHtml(activeCh.complexity)}</div>
+                <p style="font-size:0.9rem;color:#cbd5e1;line-height:1.65;white-space:pre-line;margin-bottom:0.95rem;">${this.escapeHtml(activeCh.desc)}</p>
+                <div style="background:#050810;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.75rem;font-family:var(--font-mono);font-size:0.8rem;color:#a5b4fc;white-space:pre-wrap;margin-bottom:0.95rem;">${this.escapeHtml(activeCh.example)}</div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline" style="font-size:0.8rem;padding:0.42rem 0.8rem;" onclick="omniCoding.toggleHint()">💡 ดูคำใบ้</button>
+                  <button type="button" class="btn btn-outline" style="font-size:0.8rem;padding:0.42rem 0.8rem;border-color:rgba(56,189,248,0.4);color:#38bdf8;" onclick="omniCoding.askAiMentor()">🤖 ถาม AI โค้ดเมนเทอร์</button>
+                </div>
+                <div id="coding-hint-box" style="display:${omniCoding.showHint ? 'block' : 'none'};margin-top:0.85rem;padding:0.75rem;border-radius:10px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.35);font-size:0.84rem;color:#fde68a;line-height:1.55;">
+                  💡 <strong>คำใบ้:</strong> ${this.escapeHtml(activeCh.hint)}
+                </div>
+              </div>
+
+              <div>
+                <div class="coding-editor-shell">
+                  <div class="coding-editor-toolbar">
+                    <div style="font-size:0.8rem;color:#94a3b8;font-family:var(--font-mono);">JavaScript • <code>${activeCh.fnName}()</code> • Ctrl+Enter เพื่อส่งตรวจ</div>
+                    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-outline" style="font-size:0.78rem;padding:0.35rem 0.7rem;" onclick="omniCoding.resetCurrentCode()">↺ รีเซ็ต</button>
+                      <button type="button" class="btn btn-outline" style="font-size:0.78rem;padding:0.35rem 0.75rem;" onclick="omniCoding.runConsoleOnly()">▶ รันดู Console</button>
+                      <button type="button" class="btn btn-primary" style="font-size:0.78rem;padding:0.35rem 0.9rem;" onclick="omniCoding.submitChallenge()">✅ ส่งตรวจ Test Cases</button>
+                    </div>
+                  </div>
+                  <textarea id="coding-editor" class="coding-textarea" spellcheck="false" oninput="omniCoding.onEditorInput(this.value)" onkeydown="omniCoding.handleEditorKeyDown(event)">${this.escapeHtml(code)}</textarea>
+                </div>
+                <div id="coding-console-out" class="coding-console">
+                  <span style="color:#64748b;">กด "▶ รันดู Console" หรือ "✅ ส่งตรวจ Test Cases" เพื่อทดสอบโค้ดของคุณใน Sandbox ที่แยกความปลอดภัยแล้ว</span>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const code = omniCoding.sandboxCode[omniCoding.sandboxMode] || '';
+          bodyHtml = `
+            <div class="coding-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                  <button type="button" class="omnilab-pill-btn ${omniCoding.sandboxMode==='js'?'active':''}" onclick="omniCoding.setSandboxMode('js')">⚡ JavaScript Console</button>
+                  <button type="button" class="omnilab-pill-btn ${omniCoding.sandboxMode==='html'?'active':''}" onclick="omniCoding.setSandboxMode('html')">🌐 HTML / CSS / JS Preview</button>
+                </div>
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  ${Object.entries(snippets).map(([k, sn]) => `
+                    <button type="button" class="omnilab-pill-btn ${omniCoding.activeSnippetKey === k ? 'active' : ''}" onclick="omniCoding.loadSnippet('${k}')">${this.escapeHtml(sn.title)}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="coding-editor-shell">
+                <div class="coding-editor-toolbar">
+                  <span style="font-size:0.8rem;color:#94a3b8;font-family:var(--font-mono);">${omniCoding.sandboxMode === 'html' ? 'Live Web Preview (Sandboxed iframe)' : 'JavaScript Sandbox • Ctrl+Enter เพื่อรัน'}</span>
+                  <div style="display:flex;gap:0.45rem;">
+                    <button type="button" class="btn btn-outline" style="font-size:0.78rem;padding:0.35rem 0.7rem;" onclick="omniCoding.resetCurrentCode()">↺ รีเซ็ตตัวอย่าง</button>
+                    <button type="button" class="btn btn-primary" style="font-size:0.78rem;padding:0.35rem 0.95rem;" onclick="omniCoding.runSandbox()">▶ รันโค้ด</button>
+                  </div>
+                </div>
+                <textarea id="coding-editor" class="coding-textarea" spellcheck="false" oninput="omniCoding.onEditorInput(this.value)" onkeydown="omniCoding.handleEditorKeyDown(event)">${this.escapeHtml(code)}</textarea>
+              </div>
+
+              ${omniCoding.sandboxMode === 'html'
+                ? `<iframe id="coding-html-preview" class="coding-preview-frame" sandbox="allow-scripts" title="HTML Live Preview"></iframe>`
+                : `<div id="coding-console-out" class="coding-console"><span style="color:#64748b;">กด "▶ รันโค้ด" เพื่อดูผลลัพธ์จาก console.log</span></div>`
+              }
+            </div>
+          `;
+        }
+
+        view.innerHTML = `
+          <div class="coding-container">
+            <div class="omni-breadcrumb">
+              <a onclick="app.navigate('#/')">🏠 หน้าหลัก</a>
+              <span class="omni-breadcrumb-sep">❯</span>
+              <span class="omni-breadcrumb-current">💻 สนามฝึกเขียนโค้ด & โจทย์อัลกอริทึม (Coding Playground)</span>
+            </div>
+
+            <div class="coding-header">
+              <div class="hero-badge" style="background:rgba(56,189,248,0.15);border-color:rgba(56,189,248,0.35);color:#38bdf8;">
+                💻 CODING ARENA &amp; SANDBOX • พิชิตแล้ว <span id="coding-solved-count">${solvedCount} / ${challenges.length}</span>
+              </div>
+              <h1 style="font-size:2.1rem;font-weight:800;color:#fff;margin:0.4rem 0 0.35rem;">สนามฝึกเขียนโค้ด & โจทย์อัลกอริทึม</h1>
+              <p style="color:var(--text-muted);font-size:0.95rem;max-width:680px;margin:0 auto;">
+                ฝึกเขียนโปรแกรมและตรวจ Test Cases อัตโนมัติในสภาพแวดล้อมปลอดภัย (Sandbox) พร้อมโหมดทดลองเขียน JS และ HTML/CSS สด
+              </p>
+            </div>
+
+            <div class="coding-mode-bar">
+              <button type="button" class="coding-mode-btn ${omniCoding.mode==='challenges'?'active':''}" onclick="omniCoding.setMode('challenges')">🧩 โจทย์ฝึกอัลกอริทึม (${challenges.length} ข้อ)</button>
+              <button type="button" class="coding-mode-btn ${omniCoding.mode==='sandbox'?'active':''}" onclick="omniCoding.setMode('sandbox')">🧪 Sandbox เขียนโค้ดอิสระ (JS / HTML-CSS)</button>
+              <button type="button" class="coding-mode-btn" onclick="app.navigate('#/lab?tool=algo')">📊 ดูภาพอัลกอริทึม (Visualizer)</button>
+            </div>
+
+            ${bodyHtml}
+          </div>
+        `;
+
+        if (omniCoding.mode === 'sandbox' && omniCoding.sandboxMode === 'html') {
+          setTimeout(() => omniCoding.runSandbox(), 60);
         }
       }
 
@@ -10671,7 +12362,7 @@ class AppController {
               <span class="kl-pill"><span class="kl-num">15 สายวิชา</span> ศาสตร์สากล</span>
               <span class="kl-pill"><span class="kl-num">122 สาขาวิชา</span> แขนงความรู้</span>
               <span class="kl-pill"><span class="kl-num">${totalLessonsCount}+ บทเรียน</span> ทฤษฎีเข้มข้น & โจทย์</span>
-              <span class="kl-pill"><span class="kl-num">6 มินิแล็บ</span> เครื่องคิดเลข & ซิมูเลเตอร์</span>
+              <span class="kl-pill"><span class="kl-num">8 มินิแล็บ & สนามโค้ด</span> จำลองภาพ &amp; รันโค้ดสด</span>
               <span class="kl-pill"><span class="kl-num">20 ภาษาโลก</span> สำรับบัตรคำ SRS</span>
             </div>
           </div>
@@ -10682,7 +12373,7 @@ class AppController {
               <div class="feature-hub-icon" style="background: rgba(99, 102, 241, 0.18); color: #818cf8; border-color: rgba(99, 102, 241, 0.3);">🔬</div>
               <div>
                 <div class="feature-hub-title">ห้องแล็บจำลอง (OmniLab)</div>
-                <div class="feature-hub-sub">6 เครื่องมืออินเทอร์แอคทีฟ กราฟคณิตศาสตร์ วิถีกระสุน และคลื่น</div>
+                <div class="feature-hub-sub">8 เครื่องมือ: อัลกอริทึม ตารางธาตุ 118 กราฟ วิถีกระสุน คลื่น และเคมี</div>
               </div>
             </div>
 
@@ -14166,6 +15857,13 @@ ${parts.map(part => {
           const lesson = lessons[parseInt(idxStr, 10) || 0] || lessons[0];
           return { type: 'theory', discId, idxStr, disc, lesson };
         }
+        if (hash.startsWith('#/coding') && typeof omniCoding !== 'undefined') {
+          return {
+            type: 'coding',
+            mode: omniCoding.mode,
+            challenge: omniCoding.mode === 'challenges' ? omniCoding.getActiveChallenge() : null
+          };
+        }
         if (hash.startsWith('#/discipline/')) {
           const discId = hash.replace('#/discipline/', '').split(/[/_]/)[0];
           const disc = (typeof DISCIPLINE_DATA !== 'undefined' ? DISCIPLINE_DATA : []).find(d => d.id === discId);
@@ -14287,6 +15985,10 @@ ${this.getPersonaInstruction()}
             p += `\n- ข้อสอบปัจจุบัน: "${q.question}"`;
             p += `\n- ตัวเลือก: ${q.options ? q.options.join(', ') : 'N/A'}`;
             p += `\n- หมายเหตุ: ห้ามเฉลยคำตอบตรงๆ ให้ใบ้แนวคิดการวิเคราะห์เท่านั้น`;
+          }
+          if (context.type === 'coding' && context.challenge) {
+            p += `\n- สนามฝึกเขียนโค้ด: โจทย์ "${context.challenge.titleTh} (${context.challenge.titleEn})" ฟังก์ชัน ${context.challenge.fnName} เป้าหมาย ${context.challenge.complexity}`;
+            p += `\n- หมายเหตุ: แนะนำแนวคิดอัลกอริทึมและจุดที่ควรปรับปรุงแบบ Socratic โดยไม่เฉลยโค้ดเต็มทันทีเว้นแต่ผู้เรียนร้องขอ`;
           }
         }
 
