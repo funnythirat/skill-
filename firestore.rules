@@ -11,21 +11,60 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'Admin', 'ADMIN'];
     }
 
+    // ---------- User profile validation ----------
+    // Profiles are readable by every signed-in user (needed for the leaderboard),
+    // so private data such as email must never be stored here.
+    function safeText(value, maxLen) {
+      return value is string && value.size() <= maxLen && !value.matches('.*[<>].*');
+    }
+
+    function validProfileShape(d) {
+      return !('email' in d)
+        && safeText(d.get('username', ''), 40)
+        && safeText(d.get('displayName', ''), 60)
+        && safeText(d.get('equippedTitle', ''), 80)
+        && safeText(d.get('frame', 'default'), 40)
+        && safeText(d.get('equippedFrame', 'default'), 40)
+        && d.get('xp', 0) is number && d.get('xp', 0) >= 0
+        && d.get('coins', 0) is number && d.get('coins', 0) >= 0;
+    }
+
+    // Anti-cheat: one save can only add a limited amount of XP / coins,
+    // and claimed rank rewards can never be "un-claimed" to claim them again.
+    // (The biggest legit single gain in the app is 50 XP / 12,350 coins.)
+    function validProgress(newD, oldD) {
+      return newD.get('xp', 0) - oldD.get('xp', 0) <= 100
+        && newD.get('coins', 0) - oldD.get('coins', 0) <= 15000
+        && newD.get('claimedRankRewards', []).hasAll(oldD.get('claimedRankRewards', []));
+    }
+
     match /users/{userId} {
       allow read: if signedIn();
+
       allow create: if signedIn() && request.auth.uid == userId
-        && request.resource.data.role == 'user';
+        && request.resource.data.role == 'user'
+        && validProfileShape(request.resource.data)
+        && request.resource.data.get('xp', 0) <= 50
+        && request.resource.data.get('coins', 0) == 0;
+
       allow update: if signedIn() && (
         isAdmin()
         || (request.auth.uid == userId
-          && request.resource.data.role == resource.data.role)
+          && request.resource.data.role == resource.data.role
+          && validProfileShape(request.resource.data)
+          && validProgress(request.resource.data, resource.data))
       );
+
       allow delete: if isAdmin() && userId != request.auth.uid;
     }
 
     match /tickets/{ticketId} {
       allow create: if signedIn()
-        && request.resource.data.userId == request.auth.uid;
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Open'
+        && request.resource.data.reply == null
+        && request.resource.data.subject is string && request.resource.data.subject.size() <= 200
+        && request.resource.data.message is string && request.resource.data.message.size() <= 5000;
       allow read: if isAdmin()
         || (signedIn() && resource.data.userId == request.auth.uid);
       allow update, delete: if isAdmin();
